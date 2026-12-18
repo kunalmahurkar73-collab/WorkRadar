@@ -2,14 +2,15 @@ import { test,expect } from '@playwright/test';
 import { mkdirSync } from 'node:fs';
 const root='local-audits/step5a5-visual-review';
 const screenshot=async(page:import('@playwright/test').Page,name:string,fullPage=true)=>{mkdirSync(`${root}/implementation`,{recursive:true});await page.screenshot({path:`${root}/implementation/${name}.png`,fullPage,caret:'initial'});};
-test('manager dashboard shows calibrated counts, historical chronology and AI unavailable',async({page})=>{
+test('manager dashboard shows calibrated counts, historical chronology and simulated AI briefing',async({page})=>{
   const external:string[]=[],errors:string[]=[],hydration:string[]=[];page.on('request',request=>{if(!request.url().startsWith('http://127.0.0.1:3000/'))external.push(request.url());});page.on('pageerror',error=>errors.push(error.message));page.on('console',message=>{if(/hydration|didn't match/i.test(message.text()))hydration.push(message.text());});
   await page.goto('/');await expect(page.getByRole('heading',{name:'Hi, Jordan.'})).toBeVisible();
   await expect(page.getByText('16 December 2026 · 09:00 PST')).toBeVisible();
   await expect(page.getByRole('region',{name:'Priority overview'}).locator('.metric-card').nth(0).locator('strong')).toHaveText('04');
   await expect(page.getByRole('region',{name:'Priority overview'}).locator('.metric-card').nth(1).locator('strong')).toHaveText('01');
   await expect(page.getByRole('region',{name:'Priority overview'}).locator('.metric-card').nth(2).locator('strong')).toHaveText('02');
-  await expect(page.getByRole('heading',{name:'AI briefing unavailable'})).toBeVisible();
+  await expect(page.getByRole('heading',{name:'Simulated AI briefing'})).toBeVisible();
+  await expect(page.getByText('Simulated provider')).toBeVisible();await expect(page.getByText('No AI model was called.')).toBeVisible();await expect(page.getByRole('list',{name:'Simulated briefing items'}).getByRole('link').first()).toContainText('DEMO-402');
   await expect(page.getByRole('region',{name:'Focus Today'}).locator('[data-work-id]')).toHaveCount(4);
   await expect(page.getByRole('region',{name:'Focus Today'}).locator('[data-work-id]').first()).toHaveAttribute('data-work-id','DEMO-402');
   await expect(page.getByRole('heading',{name:'Later activity — after the 09:00 snapshot'})).toBeVisible();

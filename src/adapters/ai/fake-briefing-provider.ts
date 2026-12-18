@@ -27,7 +27,11 @@ export class FakeBriefingProvider implements BriefingProvider {
       case 'valid':
         return {
           claims: input.items
-            .map(item => ({ text: `${item.id} needs review`, itemId: item.id, evidenceIds: input.evidence.filter(row => row.workItemId === item.id).map(row => row.fixtureId) }))
+            .map(item => {
+              const rows = input.evidence.filter(row => row.workItemId === item.id);
+              const lead = rows[0]?.summary ?? '';
+              return { text: `${item.id} · ${item.title}. ${lead}`.slice(0, 280), itemId: item.id, evidenceIds: rows.map(row => row.fixtureId) };
+            })
             .filter(claim => claim.evidenceIds.length > 0),
         };
     }
