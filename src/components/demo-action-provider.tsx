@@ -1,6 +1,7 @@
 'use client';
 import { createContext,useCallback,useContext,useEffect,useMemo,useState,type ReactNode } from 'react';
 import { BrowserDemoActionStore,demoNamespace } from '@/adapters/browser/demo-action-store';
+import { SupabaseDemoActionStore,supabaseConfigFromEnv } from '@/adapters/supabase/supabase-demo-action-store';
 import { applyAction,effectiveWorkItems,freshDemoState,undoAction,type ActionResult,type DemoAction,type DemoState } from '@/domain/demo-actions';
 import { CANONICAL_WORK_ITEMS,type Persona,type WorkItem } from '@/domain/work-items/canonical';
 import { itemForActor } from '@/domain/work-items/scope';
@@ -12,7 +13,7 @@ export function useDemoActions():ActionsContext {const value=useContext(Context)
 export function DemoActionProvider({children}:{children:ReactNode}){
   const [state,setState]=useState<DemoState>(()=>freshDemoState(0));const [ready,setReady]=useState(false);const [error,setError]=useState(false);
   const [now,setNow]=useState(0);useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),30_000);return()=>clearInterval(timer);},[]);
-  const store=useMemo<DemoActionStore>(()=>new BrowserDemoActionStore(),[]);
+  const store=useMemo<DemoActionStore>(()=>{const config=supabaseConfigFromEnv({NEXT_PUBLIC_SUPABASE_URL:process.env.NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY});return config?new SupabaseDemoActionStore(config):new BrowserDemoActionStore();},[]);
   const [namespace,setNamespace]=useState('');
   useEffect(()=>{const timer=setTimeout(()=>{try{setNamespace(demoNamespace());}catch{setError(true);setReady(true);}},0);return()=>clearTimeout(timer);},[]);
   useEffect(()=>{if(!namespace)return;let active=true;const channel=new BroadcastChannel(`workradar-demo:${namespace}`);const load=async()=>{try{const next=await store.read(namespace);if(active){setState(next);setNow(Date.now());setReady(true);setError(false);}}catch{if(active){setError(true);setReady(true);}}};channel.onmessage=()=>{void load();};const timer=setInterval(()=>void load(),30_000);void load();return()=>{active=false;clearInterval(timer);channel.close();};},[namespace,store]);

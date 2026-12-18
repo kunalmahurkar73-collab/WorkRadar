@@ -80,9 +80,12 @@ Approved in conversation; concise paraphrases. D28 expanded by D51. Verification
 | D75 | Asset restrictions: Freeze V4.1; only approved local assets in public builds; replace portraits if rights unestablished; D66. | UX-052/054; D66 |
 | D76 | Incremental authorization: Ten gated R1 increments; no premature R2–R4, Git publication, deployment or database implementation. | DELIVERY_PLAN.md; Step 4H |
 | D77 | Fake AI accepted: genuine runtime AI is not required for this project; AI capability may use the synthetic fake provider with deterministic rule fallback, labelled as a synthetic demo. Runtime AI stays disabled; no real provider, benchmark or AI budget. Supersedes the genuine-AI requirement of D74 and Step 4H 5A.10/5B for this project. | D74; AIR-021; 5A.8 |
+| D78 | Supabase persistence approved: owner approved the Step 9 data plan (four tables, one browser per namespace, no deletes, 24-hour expiry) and authorized the Step 10 build with a free-tier project, public key only, and IndexedDB retained as the default fallback. Supersedes the D76 database deferral for this project. | D56; D76; STEP9_DATA_PLAN.md |
 
 D56–D66 explicitly approved 16 December 2026. Verification references are planned, not executed. D66 applies to every release. D02 describes geographic scope only, not actual organization identity.
 
 D67–D76 explicitly approved 16 December 2026. Baseline v3.0.2; later approved decisions govern conflicting historical text. All verification remains planned unless dated evidence exists.
 
 D77 approved by the owner 18 December 2026. D77 supersedes D74 only on genuine runtime AI; D74's 180 draft cases remain preserved and the original assignment's AI-workflow expectation must be reviewed against the Requirements folder before submission.
+
+D78 approved by the owner 18 December 2026; R3–R4 remain out of scope.

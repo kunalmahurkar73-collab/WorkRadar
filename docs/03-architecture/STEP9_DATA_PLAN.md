@@ -1,6 +1,6 @@
 # Step 9 — Data plan (plan only, R2 Supabase persistence)
 
-Status: draft for owner review, 18 December 2026. Nothing is created: no Supabase project, tables, keys, migrations or code. Supabase and R2 remain deferred (D56, D76). Synthetic records only (D66). This plan extends the approved R1 demo isolation (ADR-001, D67–D70) and does not replace it.
+Status: approved by the owner 18 December 2026 (answers in section 5); Step 10 build authorized in principle, subject to the cost confirmation and project creation described in section 7. Nothing is created: no Supabase project, tables, keys, migrations or code. Supabase and R2 remain deferred (D56, D76). Synthetic records only (D66). This plan extends the approved R1 demo isolation (ADR-001, D67–D70) and does not replace it.
 
 ## 1. What is stored today, and what would move online
 
@@ -53,3 +53,13 @@ Tables are linked by the namespace code, like the workshop's trip code.
 ## 6. Out of scope
 
 Real users, authentication, tenants, source connectors, commercial transactions and any non-synthetic data (R3–R4). No migrations, schema files or Supabase code until Step 10 is separately authorized.
+
+## 7. Owner answers (18 December 2026) and Step 10 conditions
+
+1. R2 is needed: build Supabase persistence (Step 10).
+2. One browser per namespace, as in R1; no cross-device sharing by link.
+3. No deletes; action history is append-only.
+4. Keep the 24-hour inactivity expiry.
+5. The four tables are approved as drafted.
+
+Conditions for Step 10: the owner creates the Supabase project in their own account (free tier, expected cost zero) and provides only the project URL and the public (anon) key; the secret/service key is never shared, stored in a file or put in Vercel client variables. The app keeps the browser-only IndexedDB store as the default when the Supabase variables are absent, so the live demo cannot break. Database access goes through narrow server-side-defined functions; the tables allow no direct access from the public key.
