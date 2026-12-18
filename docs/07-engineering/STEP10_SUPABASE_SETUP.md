@@ -13,7 +13,7 @@ Free-tier project, expected cost zero. Synthetic demo data only (D66). The app k
 
 ## 3. Copy two values (Project Settings → API)
 - Project URL (looks like https://xxxx.supabase.co)
-- anon / public key
+- anon / public key (newer projects call it the "publishable" key, starting with sb_publishable_)
 Do NOT copy or share the service_role (secret) key.
 
 ## 4. Connect the app
