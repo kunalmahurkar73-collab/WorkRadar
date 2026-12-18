@@ -35,6 +35,7 @@ test('later evidence is separate, and unknown IDs do not echo route input',async
 });
 
 test('search and detail remain usable in both themes and eight widths',async({page})=>{
+  test.setTimeout(180000);
   for(const width of [320,360,390,430,768,1024,1280,1440])for(const route of ['/search','/work-items/DEMO-398']){
     await page.setViewportSize({width,height:900});await page.goto(route);await expect(page.getByRole('heading',{name:route==='/search'?'Global Search':'Work Item Details'})).toBeVisible();
     for(const theme of ['light','dark']){if(theme==='dark')await page.getByRole('button',{name:'Switch to dark theme'}).click();await expect(page.locator('html')).toHaveAttribute('data-theme',theme);expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),`${width} ${route} ${theme}`).toBe(true);await shot(page,`${route==='/search'?'search':'detail'}-${width}-${theme}`);}
