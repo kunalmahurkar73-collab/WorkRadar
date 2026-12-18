@@ -8,14 +8,13 @@ import { Badge, Button, StatePanel } from '@/components/ui/primitives';
 import { EvidenceInspector } from './evidence-inspector';
 import { itemDetailForActor } from '@/application/item-detail-read-model';
 import { SNAPSHOT_AT } from '@/domain/work-items/canonical';
-import { CANONICAL_PRIORITY_PROFILES } from '@/domain/priority/canonical-profile';
 import { EVIDENCE_FIXTURES } from '@/adapters/synthetic/fixtures/evidence';
 import { routes } from '@/lib/routes';
 
 export function ItemDetailsScreen({id}:{id:string}){
   const {actor}=useDemoView(); const actions=useDemoActions();
   const [inspectorOpen,setInspectorOpen]=useState(false);
-  const result=itemDetailForActor(actor,id,actions.items,CANONICAL_PRIORITY_PROFILES,EVIDENCE_FIXTURES,SNAPSHOT_AT);
+  const result=itemDetailForActor(actor,id,actions.items,actions.profiles,EVIDENCE_FIXTURES,SNAPSHOT_AT);
   if(!actions.ready)return <div className="app-page detail-page" role="status">Loading local demo state…</div>;
   if(!result.ok)return <div className="app-page detail-page"><h1>Work Item Details</h1><StatePanel kind="unavailable" title="Work item unavailable">This item is unavailable in the current Demo view.</StatePanel><Link href={routes.priority}>Back to Priority Feed</Link></div>;
   const model=result.model,item=model.row.item,priority=model.row.priority;

@@ -6,7 +6,6 @@ import { useDemoActions } from '@/components/demo-action-provider';
 import { Badge, Icon } from '@/components/ui/primitives';
 import { buildDemoReadModel } from '@/application/demo-read-model';
 import { answerQuestion, STARTER_QUESTIONS, type AssistantLink } from '@/application/radar-assistant';
-import { CANONICAL_PRIORITY_PROFILES } from '@/domain/priority/canonical-profile';
 import { localDoneIds, personalSnoozedIds } from '@/domain/demo-actions';
 import { SNAPSHOT_AT } from '@/domain/work-items/canonical';
 import { EVIDENCE_FIXTURES } from '@/adapters/synthetic/fixtures/evidence';
@@ -41,9 +40,9 @@ function AskRadarPanel() {
   const context = useMemo(() => {
     const snoozed = personalSnoozedIds(actions.state, actor, actions.now);
     const done = localDoneIds(actions.state);
-    const result = buildDemoReadModel(actor, actions.items, CANONICAL_PRIORITY_PROFILES, EVIDENCE_FIXTURES, SNAPSHOT_AT, snoozed, done);
+    const result = buildDemoReadModel(actor, actions.items, actions.profiles, EVIDENCE_FIXTURES, SNAPSHOT_AT, snoozed, done);
     return result.ok ? { actor, model: result.model, localDone: done, snoozed } : null;
-  }, [actor, actions.items, actions.state, actions.now]);
+  }, [actor, actions.items, actions.profiles, actions.state, actions.now]);
 
   const stopTimers = useCallback(() => { clearTimeout(timers.current.delay); clearInterval(timers.current.stream); timers.current = {}; }, []);
   useEffect(() => stopTimers, [stopTimers]);

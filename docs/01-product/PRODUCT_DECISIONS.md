@@ -81,6 +81,7 @@ Approved in conversation; concise paraphrases. D28 expanded by D51. Verification
 | D76 | Incremental authorization: Ten gated R1 increments; no premature R2–R4, Git publication, deployment or database implementation. | DELIVERY_PLAN.md; Step 4H |
 | D77 | Fake AI accepted: genuine runtime AI is not required for this project; AI capability may use the synthetic fake provider with deterministic rule fallback, labelled as a synthetic demo. Runtime AI stays disabled; no real provider, benchmark or AI budget. Supersedes the genuine-AI requirement of D74 and Step 4H 5A.10/5B for this project. | D74; AIR-021; 5A.8 |
 | D78 | Supabase persistence approved: owner approved the Step 9 data plan (four tables, one browser per namespace, no deletes, 24-hour expiry) and authorized the Step 10 build with a free-tier project, public key only, and IndexedDB retained as the default fallback. Supersedes the D76 database deferral for this project. | D56; D76; STEP9_DATA_PLAN.md |
+| D79 | User-added demo work items approved: testers may add made-up items (title, owner, due date, impact, blocked) stored in a fifth Supabase table `demo_work_items` via public-key RPC only (`demo_item_list`, `demo_item_create`). Max 20 per browser, restricted characters, links rejected, cleared by Reset Demo and the 24-hour expiry. Items are scored by the same deterministic rules and stay owner-scoped. Real or confidential data remains prohibited (D66); the form carries a visible warning. | D66; D78; CONFIDENTIALITY_REQUIREMENTS.md |
 
 D56–D66 explicitly approved 16 December 2026. Verification references are planned, not executed. D66 applies to every release. D02 describes geographic scope only, not actual organization identity.
 
@@ -88,4 +89,4 @@ D67–D76 explicitly approved 16 December 2026. Baseline v3.0.2; later approved 
 
 D77 approved by the owner 18 December 2026. D77 supersedes D74 only on genuine runtime AI; D74's 180 draft cases remain preserved and the original assignment's AI-workflow expectation must be reviewed against the Requirements folder before submission.
 
-D78 approved by the owner 18 December 2026; R3–R4 remain out of scope.
+D78 and D79 approved by the owner 18 December 2026; R3–R4 remain out of scope.

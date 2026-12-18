@@ -8,7 +8,6 @@ import { Card, RadarCompanion, StatePanel, TeamPulseTile, Skeleton, Badge } from
 import { SimulatedBriefing } from '@/components/dashboard/simulated-briefing';
 import { PriorityResultCard } from '@/components/priority-feed/priority-result-card';
 import { PERSONAS, SNAPSHOT_AT } from '@/domain/work-items/canonical';
-import { CANONICAL_PRIORITY_PROFILES } from '@/domain/priority/canonical-profile';
 import { EVIDENCE_FIXTURES } from '@/adapters/synthetic/fixtures/evidence';
 import { buildDemoReadModel } from '@/application/demo-read-model';
 import type { Evidence } from '@/domain/sources/evidence';
@@ -18,7 +17,7 @@ function ActivityList({records}:{records:readonly Evidence[]}) { return records.
 function ContextualEvidence({model}:{model:DemoReadModel}) { const first=model.ranked[0]; if(!first) return null; const linked=model.historicalEvidence.filter(row=>row.workItemId===first.item.id); return <Card title="Contextual evidence"><p><strong>{first.item.id} · {first.item.title}</strong></p><p>{first.priority.kind==='override'?'Verified historical Critical Override. No numerical score assigned.':`Incomplete evidence · Possible priority score range ${first.priority.score.roundedLower}–${first.priority.score.roundedUpper}.`}</p><p className="mono">{linked.length?linked.map(row=>row.fixtureId).join(' · '):'No evidence at this snapshot'}</p><p className="quiet">Synthetic design references · No live integrations</p></Card>; }
 export function DashboardScreen({reviewState='ready'}:{reviewState?:'ready'|'loading'|'empty'|'error'}) {
   const {actor}=useDemoView(); const actions=useDemoActions(); const snoozed=personalSnoozedIds(actions.state,actor,actions.now);
-  const result=buildDemoReadModel(actor,reviewState==='empty'?[]:actions.items,CANONICAL_PRIORITY_PROFILES,reviewState==='empty'?[]:EVIDENCE_FIXTURES,SNAPSHOT_AT,snoozed,localDoneIds(actions.state));
+  const result=buildDemoReadModel(actor,reviewState==='empty'?[]:actions.items,actions.profiles,reviewState==='empty'?[]:EVIDENCE_FIXTURES,SNAPSHOT_AT,snoozed,localDoneIds(actions.state));
   if(!actions.ready)return <div className="app-page" role="status">Loading local demo state…</div>;
   if(!result.ok) return <StatePanel kind="error" title="Demo view unavailable">Choose one of the approved fictional personas.</StatePanel>;
   const model=result.model;

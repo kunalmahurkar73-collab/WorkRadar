@@ -8,7 +8,6 @@ import { localDoneIds, personalSnoozedIds } from '@/domain/demo-actions';
 import { Badge, Button, FilterChip, SelectField, Skeleton, StatePanel } from '@/components/ui/primitives';
 import { PriorityResultCard } from './priority-result-card';
 import { SNAPSHOT_AT } from '@/domain/work-items/canonical';
-import { CANONICAL_PRIORITY_PROFILES } from '@/domain/priority/canonical-profile';
 import { EVIDENCE_FIXTURES } from '@/adapters/synthetic/fixtures/evidence';
 import { buildDemoReadModel, DEFAULT_FILTERS, filterRanked, type FeedFilters } from '@/application/demo-read-model';
 import type { PriorityCategory } from '@/domain/priority/factors';
@@ -17,7 +16,7 @@ const CATEGORIES:readonly PriorityCategory[]=['Critical','High','Medium','Low'];
 const SOURCES=['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty','Design Sample'] as const;
 export function PriorityFeedScreen({reviewState='ready'}:{reviewState?:'ready'|'loading'|'empty'|'error'}) {
   const {actor}=useDemoView(); const actions=useDemoActions(); const snoozed=personalSnoozedIds(actions.state,actor,actions.now); const [filters,setFilters]=useState<FeedFilters>(DEFAULT_FILTERS);
-  const result=buildDemoReadModel(actor,reviewState==='empty'?[]:actions.items,CANONICAL_PRIORITY_PROFILES,reviewState==='empty'?[]:EVIDENCE_FIXTURES,SNAPSHOT_AT,snoozed,localDoneIds(actions.state));
+  const result=buildDemoReadModel(actor,reviewState==='empty'?[]:actions.items,actions.profiles,reviewState==='empty'?[]:EVIDENCE_FIXTURES,SNAPSHOT_AT,snoozed,localDoneIds(actions.state));
   if(!actions.ready)return <div className="app-page" role="status">Loading local demo state…</div>;
   if(!result.ok) return <StatePanel kind="error" title="Demo view unavailable">Choose one of the approved fictional personas.</StatePanel>;
   const model=result.model; const visible=filterRanked(model,filters,[...model.historicalEvidence,...model.laterEvidence]).filter(row=>!snoozed.has(row.item.id));
