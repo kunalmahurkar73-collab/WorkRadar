@@ -1,0 +1,6 @@
+import { test, expect } from '@playwright/test';
+import { mkdirSync } from 'node:fs';
+const evidence = 'local-audits/step5a1r-screenshots';
+for (const [path, heading] of [['/', 'Hi, Jordan.'], ['/priority', 'Ranked Priority Workspace'], ['/search', 'Global Search'], ['/work-items/demo-1', 'Work Item Details']]) { test(`${path} loads`, async ({ page }) => { const errors: string[] = []; const external: string[] = []; page.on('pageerror', error => errors.push(error.message)); page.on('request', request => { if (!request.url().startsWith('http://127.0.0.1:3000/')) external.push(request.url()); }); await page.goto(path); await expect(page.getByRole('heading', { name: heading })).toBeVisible(); mkdirSync(evidence, { recursive: true }); await page.screenshot({ path: `${evidence}/${heading.toLowerCase().replaceAll(' ', '-')}.png` }); expect(errors).toEqual([]); expect(external).toEqual([]); }); }
+test('unknown route has not found heading', async ({ page }) => { await page.goto('/unknown-route'); await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible(); });
+test('navigation reaches priority feed', async ({ page }) => { await page.goto('/'); await page.getByRole('link', { name: 'Priority Feed' }).click(); await expect(page.getByRole('heading', { name: 'Ranked Priority Workspace' })).toBeVisible(); });

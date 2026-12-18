@@ -1,0 +1,11 @@
+# WorkRadar status
+- Baseline v3.0.1; D01–D66 approved; original assignment preserved.
+- Step 2 accepted; discovery and explicit skill test reported passed.
+- Step 3B accepted by owner; 55 PASS, 1 NOT VERIFIED, 0 FAIL; prior evidence supports G07.
+- Step 4A authorized; design preparation package authored; local review pending.
+- Next: verify package, review design scoring/traceability proposals, authorize Step 4B Stitch exploration.
+- Before affected design/build: scoring calibration, reverse traceability, isolation ADR, source permissions.
+- Before runtime AI: independent 180-case validation, security/entailment/cache checks, benchmark and budget.
+- Before sharing: D66 privacy review; mentor UX format confirmation before final submission.
+- Workshop browser checks remain pending; database Steps 9–10.
+- No application code, dependencies, commits, pushes, migrations or deployments authorized.

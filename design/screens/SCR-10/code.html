@@ -1,0 +1,462 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-10 — Mark Done | WorkRadar V4.1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-pop': '#ACF847',
+        'on-lime-pop': '#1A2E00',
+        'coral-pop': '#FF6B81',
+        'on-coral-pop': '#3D000D',
+        'sky-pop': '#7DD3FC',
+        'on-sky-pop': '#082F49',
+        'solar-pop': '#FDE047',
+        'on-solar-pop': '#422006',
+        'bubblegum-pop': '#F472B6',
+        'on-bubblegum-pop': '#500724',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBDDFF',
+        'light-on-primary-container': '#250059',
+        'light-secondary': '#A93349',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADC',
+        'light-on-secondary-container': '#400010',
+        'light-tertiary': '#2B4800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3FF99',
+        'light-on-tertiary-container': '#102000',
+        'light-focus': '#5300B7',
+        'light-critical': '#BA1A1A',
+        'light-on-critical': '#FFFFFF',
+        'light-critical-container': '#FFDAD6',
+        'light-on-critical-container': '#410002',
+        'light-high': '#A93349',
+        'light-on-high': '#FFFFFF',
+        'light-high-container': '#FFDADC',
+        'light-on-high-container': '#400010',
+        'light-medium': '#713F12',
+        'light-on-medium': '#FFFFFF',
+        'light-medium-container': '#FEF08A',
+        'light-on-medium-container': '#422006',
+        'light-low': '#0369A1',
+        'light-on-low': '#FFFFFF',
+        'light-low-container': '#E0F2FE',
+        'light-on-low-container': '#082F49',
+        'light-blocked': '#9F1239',
+        'light-on-blocked': '#FFFFFF',
+        'light-blocked-container': '#FFE4E6',
+        'light-on-blocked-container': '#4C0519',
+        'light-success': '#2B4800',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3FF99',
+        'light-on-success-container': '#102000',
+        'light-warning': '#854D0E',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF9C3',
+        'light-on-warning-container': '#422006',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#777082',
+        'light-outline-variant': '#CCC3D7',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#250059',
+        'dark-primary-container': '#5B00C5',
+        'dark-on-primary-container': '#EBDDFF',
+        'dark-secondary': '#FFB2B9',
+        'dark-on-secondary': '#400010',
+        'dark-secondary-container': '#891933',
+        'dark-on-secondary-container': '#FFDADC',
+        'dark-tertiary': '#ACF847',
+        'dark-on-tertiary': '#102000',
+        'dark-tertiary-container': '#304F00',
+        'dark-on-tertiary-container': '#D3FF99',
+        'dark-focus': '#ACF847',
+        'dark-critical': '#FFB4AB',
+        'dark-on-critical': '#410002',
+        'dark-critical-container': '#93000A',
+        'dark-on-critical-container': '#FFDAD6',
+        'dark-high': '#FFB2B9',
+        'dark-on-high': '#400010',
+        'dark-high-container': '#891933',
+        'dark-on-high-container': '#FFDADC',
+        'dark-medium': '#FDE047',
+        'dark-on-medium': '#422006',
+        'dark-medium-container': '#713F12',
+        'dark-on-medium-container': '#FEF08A',
+        'dark-low': '#7DD3FC',
+        'dark-on-low': '#082F49',
+        'dark-low-container': '#075985',
+        'dark-on-low-container': '#E0F2FE',
+        'dark-blocked': '#FDA4AF',
+        'dark-on-blocked': '#4C0519',
+        'dark-blocked-container': '#881337',
+        'dark-on-blocked-container': '#FFE4E6',
+        'dark-success': '#ACF847',
+        'dark-on-success': '#102000',
+        'dark-success-container': '#304F00',
+        'dark-on-success-container': '#D3FF99',
+        'dark-warning': '#FDE047',
+        'dark-on-warning': '#422006',
+        'dark-warning-container': '#713F12',
+        'dark-on-warning-container': '#FEF9C3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8E0EE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-on-surface': '#E8E0EE',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'spring-pop': '320ms',
+        'card-hover': '180ms',
+        'drawer-slide': '280ms',
+        'entrance-stagger': '450ms',
+      },
+      transitionDelay: {
+        'spring-pop': '0ms',
+        'card-hover': '0ms',
+        'drawer-slide': '0ms',
+        'entrance-stagger': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'entrance-stagger': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes checkPop {
+      0% { transform: scale(0.7); }
+      60% { transform: scale(1.12); }
+      100% { transform: scale(1); }
+    }
+    .check-pop { animation: checkPop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .check-pop { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body transition-colors duration-card-hover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-lg pb-24 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Consistent WorkRadar V4.1 Floating Pill Navbar -->
+    <header class="sticky top-4 z-30 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../v4-1-pop-intelligence/PopIntelligenceMaster.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">radar</span>
+          </div>
+          <span class="font-headline text-headline-md tracking-tight" data-design-text-token="headline-md">WorkRadar</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">
+          SYNTHETIC DEMO DATA · ADVISORY AI
+        </span>
+      </div>
+
+      <nav aria-label="Primary" class="flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high">
+        <a href="../v4-1-pop-intelligence/PopIntelligenceMaster.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">Dashboard</a>
+        <a href="../scr-02-priority-feed/PriorityFeed.html" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">Priority Feed</a>
+        <a href="../scr-04-global-search/GlobalSearch.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">Search</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle light and dark theme" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="material-symbols-outlined text-[18px]" id="theme-icon" aria-hidden="true">dark_mode</span>
+          <span class="hidden sm:inline font-label text-label-sm" id="theme-label">Dark</span>
+        </button>
+        <button type="button" id="open-specs-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-lg">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>Specs</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJQDmBFI4LP6yFB95fj_E4jReavaWgDv1UJIFyp_fGQakLdemOMA2-cvzkM-NOlnt4tIZayNNr3J0jS5c270LWI8X25qeIyyxIPOUqJhgwp_q2G3Nw5TjeRDSvJOx3jseUrIZeQWRCdm1RBuGV4zUFcHlKtks56tvFJwcQVnkF2VQO8MRwKQSge_NRi7K7bTuZXfa615qKzP52vPuhTChfv2S_wvlMgHZeLZhSJ5elsALUSI" alt="Jordan Taylor (fictional manager)" class="w-10 h-10 rounded-full object-cover border-2 border-light-primary dark:border-dark-primary">
+      </div>
+    </header>
+
+    <!-- State Preview Bar -->
+    <section aria-label="Mark Done State Preview" class="p-gutter-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm">SCR-10 · MARK DONE</span>
+        <span class="font-label text-label-sm">Preview Interaction State:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="Mark Done States">
+        <button type="button" data-state="active" class="md-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Default Active</button>
+        <button type="button" data-state="loading" class="md-tab px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Updating</button>
+        <button type="button" data-state="completed" class="md-tab px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Completed + Undo</button>
+        <button type="button" data-state="already" class="md-tab px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Already Done</button>
+        <button type="button" data-state="failure" class="md-tab px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Failure</button>
+        <button type="button" data-state="unauthorized" class="md-tab px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Unauthorized</button>
+      </div>
+    </section>
+
+    <!-- Dynamic Priority Counts (Updates when local Mark Done runs) -->
+    <section aria-label="Priority Overview Counts" class="grid grid-cols-2 sm:grid-cols-4 gap-gutter-md">
+      <div class="p-gutter-md rounded-lg bg-light-critical-container text-light-on-critical-container dark:bg-dark-critical-container dark:text-dark-on-critical-container flex items-center justify-between">
+        <span class="font-label text-label-sm uppercase">Critical</span>
+        <span id="cnt-critical" class="font-display text-display-lg tabular-nums">02</span>
+      </div>
+      <div class="p-gutter-md rounded-lg bg-light-high-container text-light-on-high-container dark:bg-dark-high-container dark:text-dark-on-high-container flex items-center justify-between">
+        <span class="font-label text-label-sm uppercase">High</span>
+        <span id="cnt-high" class="font-display text-display-lg tabular-nums">01</span>
+      </div>
+      <div class="p-gutter-md rounded-lg bg-light-medium-container text-light-on-medium-container dark:bg-dark-medium-container dark:text-dark-on-medium-container flex items-center justify-between">
+        <span class="font-label text-label-sm uppercase">Medium</span>
+        <span id="cnt-medium" class="font-display text-display-lg tabular-nums">02</span>
+      </div>
+      <div class="p-gutter-md rounded-lg bg-light-low-container text-light-on-low-container dark:bg-dark-low-container dark:text-dark-on-low-container flex items-center justify-between">
+        <span class="font-label text-label-sm uppercase">Low</span>
+        <span id="cnt-low" class="font-display text-display-lg tabular-nums">01</span>
+      </div>
+    </section>
+
+    <!-- Main Completion Card & Business Rule Guardrails -->
+    <main class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+      <section aria-label="Local Completion Action" class="lg:col-span-7 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary shadow-xl flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex items-center gap-gutter-xs">
+            <span class="px-3 py-1 rounded-full bg-light-critical-container text-light-on-critical-container font-mono text-mono-sm">DEMO-398 · 84* (PENDING)</span>
+            <span id="local-status-badge" class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm">Local: Active</span>
+          </div>
+          <span class="px-3 py-1 rounded-full bg-solar-pop text-on-solar-pop font-mono text-mono-sm">Upstream Source: Open (GitHub PR #814)</span>
+        </div>
+
+        <div class="flex items-start gap-gutter-md">
+          <div id="done-icon-wrap" class="w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0">
+            <span id="done-icon" class="material-symbols-outlined text-[30px]" aria-hidden="true">task_alt</span>
+          </div>
+          <div>
+            <h1 class="font-headline text-headline-lg text-balance">Approve OAuth token rotation PR #814</h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+              Owner: Marcus Chen (Fictional) · Due Today, 5:30 PM
+            </p>
+          </div>
+        </div>
+
+        <!-- Local-only explanation -->
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col gap-1">
+          <div class="font-label text-label-sm">Local WorkRadar State Only</div>
+          <p class="font-body text-body-md">
+            Marking this item done updates your local WorkRadar workspace only. It does not close GitHub PR #814, Azure DevOps #398, or any downstream dependency.
+          </p>
+        </div>
+
+        <div id="md-banner" hidden role="status" aria-live="polite" class="p-gutter-md rounded-lg flex items-center gap-gutter-sm">
+          <span id="md-banner-icon" class="material-symbols-outlined" aria-hidden="true">info</span>
+          <span id="md-banner-text" class="font-body text-body-md">Status</span>
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant dark:border-dark-outline-variant">
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Undo restores DEMO-398 specifically</span>
+          <button type="button" id="btn-mark-done" class="px-6 py-2.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg hover:scale-105 transition-transform duration-spring-pop">
+            Mark Done Locally
+          </button>
+        </div>
+      </section>
+
+      <!-- Right: Unrelated Dependencies Remain Open -->
+      <aside aria-label="Dependency Isolation" class="lg:col-span-5 flex flex-col gap-gutter-md">
+        <div class="p-gutter-xl rounded-xl bg-light-blocked-container text-light-on-blocked-container dark:bg-dark-blocked-container dark:text-dark-on-blocked-container flex flex-col gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-light-blocked text-light-on-blocked font-label text-label-sm self-start">UNRELATED BLOCKER UNCHANGED</span>
+          <h2 class="font-headline text-headline-md">DEMO-374 · Devon Brooks</h2>
+          <p class="font-body text-body-md">Waiting on staging warehouse read key from Kenji Sato. Completing DEMO-398 does not auto-resolve this blocker.</p>
+        </div>
+      </aside>
+    </main>
+
+    <!-- Undo Toast -->
+    <div id="undo-toast" hidden role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-light-on-surface text-light-surface dark:bg-dark-on-surface dark:text-dark-surface shadow-xl flex items-center gap-gutter-md">
+      <span id="undo-msg" class="font-body text-body-md">Marked DEMO-398 done locally.</span>
+      <button type="button" id="undo-btn" class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm">Undo</button>
+    </div>
+
+    <!-- Specs Drawer -->
+    <div id="specs-drawer" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border-l border-light-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-sm">SCR-10 · MOTION &amp; SPECS</span>
+        <button type="button" id="close-specs-btn" class="px-3 py-1 rounded-full bg-light-surface-container font-label text-label-sm">Close</button>
+      </div>
+      <h3 class="font-headline text-headline-lg">Mark Done Interaction</h3>
+      <p class="font-body text-body-md">Local completion is strictly separated from upstream synthetic source status. Undo always targets the original completed item.</p>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const btnDone = document.getElementById("btn-mark-done");
+      const badge = document.getElementById("local-status-badge");
+      const cntCrit = document.getElementById("cnt-critical");
+      const banner = document.getElementById("md-banner");
+      const iconWrap = document.getElementById("done-icon-wrap");
+      let isDone = false;
+
+      function setCompletedState(completed) {
+        isDone = completed;
+        cntCrit.textContent = completed ? "01" : "02";
+        badge.textContent = completed ? "Local: Completed" : "Local: Active";
+        badge.className = completed
+          ? "px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm"
+          : "px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm";
+        iconWrap.className = completed
+          ? "check-pop w-14 h-14 rounded-full bg-lime-pop text-on-lime-pop flex items-center justify-center shrink-0"
+          : "w-14 h-14 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container flex items-center justify-center shrink-0";
+        btnDone.disabled = completed;
+        btnDone.textContent = completed ? "Completed Locally" : "Mark Done Locally";
+      }
+
+      btnDone.addEventListener("click", () => {
+        btnDone.disabled = true;
+        btnDone.textContent = "Updating Locally...";
+        setTimeout(() => {
+          setCompletedState(true);
+          document.getElementById("undo-toast").hidden = false;
+          banner.hidden = false;
+          banner.className = "p-gutter-md rounded-lg bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container flex items-center gap-gutter-sm";
+          document.getElementById("md-banner-icon").textContent = "check_circle";
+          document.getElementById("md-banner-text").textContent = "DEMO-398 marked done locally. Upstream GitHub PR #814 remains open in synthetic source.";
+        }, 280);
+      });
+
+      document.getElementById("undo-btn").addEventListener("click", () => {
+        setCompletedState(false);
+        document.getElementById("undo-toast").hidden = true;
+        banner.hidden = true;
+      });
+
+      document.querySelectorAll(".md-tab").forEach(tab => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".md-tab").forEach(x => {
+            x.className = "md-tab px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm";
+          });
+          tab.className = "md-tab px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm";
+          const s = tab.getAttribute("data-state");
+          banner.hidden = true;
+          document.getElementById("undo-toast").hidden = true;
+          if (s === "active") {
+            setCompletedState(false);
+          } else if (s === "loading") {
+            setCompletedState(false);
+            btnDone.disabled = true;
+            btnDone.textContent = "Updating Locally...";
+          } else if (s === "completed") {
+            setCompletedState(true);
+            document.getElementById("undo-toast").hidden = false;
+            banner.hidden = false;
+            banner.className = "p-gutter-md rounded-lg bg-light-success-container text-light-on-success-container dark:bg-dark-success-container dark:text-dark-on-success-container flex items-center gap-gutter-sm";
+            document.getElementById("md-banner-icon").textContent = "check_circle";
+            document.getElementById("md-banner-text").textContent = "DEMO-398 marked done locally. Upstream GitHub PR #814 remains open.";
+          } else if (s === "already") {
+            setCompletedState(true);
+            banner.hidden = false;
+            banner.className = "p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex items-center gap-gutter-sm";
+            document.getElementById("md-banner-icon").textContent = "info";
+            document.getElementById("md-banner-text").textContent = "Already completed locally. Upstream source is still open.";
+          } else if (s === "failure") {
+            setCompletedState(false);
+            banner.hidden = false;
+            banner.className = "p-gutter-md rounded-lg bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container flex items-center gap-gutter-sm";
+            document.getElementById("md-banner-icon").textContent = "error";
+            document.getElementById("md-banner-text").textContent = "Could not update local completion state. Priority counts remain unchanged.";
+          } else if (s === "unauthorized") {
+            setCompletedState(false);
+            btnDone.disabled = true;
+            banner.hidden = false;
+            banner.className = "p-gutter-md rounded-lg bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container flex items-center gap-gutter-sm";
+            document.getElementById("md-banner-icon").textContent = "lock";
+            document.getElementById("md-banner-text").textContent = "View-only role: You are not authorized to complete DEMO-398.";
+          }
+        });
+      });
+
+      const specsDrawer = document.getElementById("specs-drawer");
+      document.getElementById("open-specs-btn").addEventListener("click", () => specsDrawer.hidden = false);
+      document.getElementById("close-specs-btn").addEventListener("click", () => specsDrawer.hidden = true);
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle("dark", isDark);
+        document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
+        document.getElementById("theme-label").textContent = isDark ? "Light" : "Dark";
+      }
+      try { if (localStorage.getItem("wr_theme") === "dark") applyTheme(true); } catch (e) {}
+      themeBtn.addEventListener("click", () => {
+        const next = !document.documentElement.classList.contains("dark");
+        applyTheme(next);
+        try { localStorage.setItem("wr_theme", next ? "dark" : "light"); } catch (e) {}
+      });
+      document.addEventListener("keydown", (e) => { if (e.key === "Escape") specsDrawer.hidden = true; });
+    })();
+  </script>
+
+
+</body></html>

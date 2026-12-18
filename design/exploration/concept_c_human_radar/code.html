@@ -1,0 +1,380 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept C — Human Radar | WorkRadar V4</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'sky-tint': '#BAE6FD',
+        'on-sky-tint': '#082F49',
+        'coral-tint': '#FECDD3',
+        'on-coral-tint': '#4C0519',
+        'lavender-tint': '#E9D5FF',
+        'on-lavender-tint': '#2E1065',
+        'lime-tint': '#D9F99D',
+        'on-lime-tint': '#1A2E05',
+        'light-primary': '#0369A1',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#E0F2FE',
+        'light-on-primary-container': '#082F49',
+        'light-secondary': '#BE123C',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFE4E6',
+        'light-on-secondary-container': '#4C0519',
+        'light-tertiary': '#6D28D9',
+        'light-on-tertiary': '#FFFFFF',
+        'light-background': '#FFFBF5',
+        'light-on-background': '#1C1917',
+        'light-surface': '#FFFBF5',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#FAF5EE',
+        'light-surface-container': '#F3ECE2',
+        'light-on-surface': '#1C1917',
+        'light-on-surface-variant': '#57534E',
+        'light-outline': '#78716C',
+        'light-outline-variant': '#E7E0D6',
+        'dark-primary': '#7DD3FC',
+        'dark-on-primary': '#082F49',
+        'dark-primary-container': '#075985',
+        'dark-on-primary-container': '#E0F2FE',
+        'dark-secondary': '#FDA4AF',
+        'dark-on-secondary': '#4C0519',
+        'dark-secondary-container': '#881337',
+        'dark-on-secondary-container': '#FFE4E6',
+        'dark-tertiary': '#D8B4FE',
+        'dark-on-tertiary': '#2E1065',
+        'dark-background': '#161412',
+        'dark-on-background': '#F5F5F4',
+        'dark-surface': '#161412',
+        'dark-surface-container-lowest': '#0F0D0C',
+        'dark-surface-container-low': '#1F1C19',
+        'dark-surface-container': '#292521',
+        'dark-on-surface': '#F5F5F4',
+        'dark-on-surface-variant': '#D6D3D1',
+        'dark-outline': '#A8A29E',
+        'dark-outline-variant': '#44403C',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '20px',
+        'lg': '28px',
+        'xl': '36px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'avatar-bounce': '300ms',
+        'pulse-ring': '2400ms',
+      },
+      transitionDelay: {
+        'avatar-bounce': '0ms',
+        'pulse-ring': '0ms',
+      },
+      transitionTimingFunction: {
+        'avatar-bounce': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'pulse-ring': 'ease-in-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes gentleBreathe {
+      0%, 100% { transform: scale(0.96); opacity: 0.7; }
+      50% { transform: scale(1.06); opacity: 0.3; }
+    }
+    .breathe-ring { animation: gentleBreathe 3.2s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    @media (prefers-reduced-motion: reduce) {
+      .breathe-ring { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body transition-colors" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-xl" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Warm People-First Header -->
+    <header class="flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex -space-x-2">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJQDmBFI4LP6yFB95fj_E4jReavaWgDv1UJIFyp_fGQakLdemOMA2-cvzkM-NOlnt4tIZayNNr3J0jS5c270LWI8X25qeIyyxIPOUqJhgwp_q2G3Nw5TjeRDSvJOx3jseUrIZeQWRCdm1RBuGV4zUFcHlKtks56tvFJwcQVnkF2VQO8MRwKQSge_NRi7K7bTuZXfa615qKzP52vPuhTChfv2S_wvlMgHZeLZhSJ5elsALUSI" alt="Maya" class="w-9 h-9 rounded-full object-cover ring-2 ring-light-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus" class="w-9 h-9 rounded-full object-cover ring-2 ring-light-surface">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgsTVEd1-iehhkz2uihtbv8Xm6zNP-0nZE4peOTBRKx8qGIRQmhOfI6H2uF5jJ2cUg6EOOQWV9EstE5ComdArD2vggTcYiDBUWcCjId6ipzAsfWmlFIF38fyDG4zVOgIvngYaiKQhZZp77FTWqYXsTvMZ7U_8cvo5qdGcsJeanTTiE3CSj6cOVc8odBX94qMPQUwk5RRagdM-1Zbd05B7T7gSa6jHPdzje1xq_GIQr2bnGaIg" alt="Elena" class="w-9 h-9 rounded-full object-cover ring-2 ring-light-surface">
+        </div>
+        <div>
+          <span class="font-headline text-headline-md block">Human Radar</span>
+          <span class="font-mono text-mono-md text-light-on-surface-variant dark:text-dark-on-surface-variant">DEMO DATA · ADVISORY AI · R1 SCOPE</span>
+        </div>
+      </div>
+
+      <nav aria-label="Primary" class="flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-low">
+        <button type="button" data-c-nav="dashboard" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg">People &amp; Pulse</button>
+        <button type="button" data-c-nav="feed" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant font-label text-label-lg">Priority Feed</button>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="c-search-btn" class="px-4 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-low font-label text-label-sm inline-flex items-center gap-1.5">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span>⌘K Search</span>
+        </button>
+        <button type="button" id="c-theme-btn" aria-label="Toggle theme" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-low flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]" id="c-theme-icon" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" id="c-specs-btn" class="px-4 py-2 rounded-full bg-lavender-tint text-on-lavender-tint font-label text-label-sm">Specs &amp; Motion</button>
+      </div>
+    </header>
+
+    <!-- Main People-First Workspace -->
+    <main id="c-dashboard" class="flex flex-col gap-gutter-xl">
+
+      <!-- Centerpiece: Team Pulse Constellation + Friendly Radar Companion -->
+      <section class="p-gutter-xl rounded-xl bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-lg">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-sky-tint text-on-sky-tint font-label text-label-sm">MORNING PULSE · DEC 16</span>
+            <h1 class="font-display text-display-lg-mobile md:text-display-lg mt-2" data-design-text-token="display-lg">
+              Good morning, Jordan. Here is your team&#39;s focus today.
+            </h1>
+            <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant mt-1">
+              Click any teammate portrait to inspect their current work status, blockers, and linked evidence. (No emotion or performance inference.)
+            </p>
+          </div>
+
+          <!-- Friendly Radar Companion -->
+          <div class="flex items-center gap-gutter-md p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant">
+            <svg viewBox="0 0 100 100" class="w-16 h-16 shrink-0" aria-label="Radar Companion">
+              <circle cx="50" cy="50" r="44" fill="none" stroke="#0369A1" stroke-width="2" class="breathe-ring" style="transform-box: fill-box; transform-origin: center;"></circle>
+              <circle cx="50" cy="50" r="30" fill="#BAE6FD"></circle>
+              <circle cx="42" cy="46" r="3.5" fill="#082F49"></circle>
+              <circle cx="58" cy="46" r="3.5" fill="#082F49"></circle>
+              <path d="M 41 56 Q 50 64 59 56" fill="none" stroke="#082F49" stroke-width="3" stroke-linecap="round"></path>
+            </svg>
+            <div>
+              <div class="font-headline text-headline-md">Radar Briefing</div>
+              <p id="c-radar-note" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant max-w-xs">
+                2 teammates are blocked right now; clearing PR #814 unlocks Marcus.
+              </p>
+              <span class="font-mono text-mono-md text-light-primary dark:text-dark-primary">Synced 2m ago · Advisory</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Large Synthetic Profile Portraits Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-gutter-md">
+          <button type="button" data-person="Kenji Sato — Triaging Checkout API latency spike (WR-402, Score 94). Waiting on webhook log replay." class="person-tile p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border-2 border-light-primary dark:border-dark-primary flex flex-col items-center text-center gap-2 transition-transform duration-avatar-bounce ease-avatar-bounce hover:scale-105">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbmlH8XwZDDGZsWj-MlEY_YJjGaESbUwgHncHP6z0AHN-YBBa-Wc5L8DojK0Bn8Yn0Z32RhG41c4_L7krrjsBK6vN693sb20Zw8bfhSa9uHcY_Je3Uak8m7JHNR0hjaVMMeCJ13y48ZmUjCReXKFeoRshpUAO8HUAwNSHbYFYUHX8uBbZK_1sTke-xA8BCe-qztx8lWuJFNVbsoFMoMKbiA12aBslSzd4665sXtwBWZiIIOsQK" alt="Kenji Sato" class="w-24 h-24 rounded-lg object-cover">
+            <span class="font-headline text-headline-md">Kenji Sato</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-coral-tint text-on-coral-tint font-label text-label-sm">Triaging · P1</span>
+          </button>
+
+          <button type="button" data-person="Marcus Chen — Blocked 3h waiting on PR #814 OAuth rotation approval for mobile QA." class="person-tile p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-2 transition-transform duration-avatar-bounce ease-avatar-bounce hover:scale-105">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus Chen" class="w-24 h-24 rounded-lg object-cover">
+            <span class="font-headline text-headline-md">Marcus Chen</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-coral-tint text-on-coral-tint font-label text-label-sm">Blocked · 3h</span>
+          </button>
+
+          <button type="button" data-person="Sara Al-Mansoor — Shipped 6 onboarding illustrations to Figma; ready for localization review." class="person-tile p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-2 transition-transform duration-avatar-bounce ease-avatar-bounce hover:scale-105">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQQJyWgvPOuwt9XObvcQ1ZUB5Aj2pqcfbBXZJUfPvaPKsEZuVDmv0fH4nuJTRxTEQ2cDuY3nU2F8hZk8TcFJ9J-WwZYbBOjYmjGI14ORgVzhzJcijqvnJEvPNIDHETDuqJnqfQCsXj7MyGhCz0rclWzWFedQNcMCDreTIiVt30bvgtEFCNqgnY9gh-9yr4yY8m8rJX3V5DYLLx5rErUFXTOWwgdn1ZB-UItkDdPVK_eD_YuA" alt="Sara Al-Mansoor" class="w-24 h-24 rounded-lg object-cover">
+            <span class="font-headline text-headline-md">Sara A.</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-lime-tint text-on-lime-tint font-label text-label-sm">In Review</span>
+          </button>
+
+          <button type="button" data-person="Elena Rostova — Synthesizing 12 beta user notes on CSV export discovery." class="person-tile p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-2 transition-transform duration-avatar-bounce ease-avatar-bounce hover:scale-105">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgsTVEd1-iehhkz2uihtbv8Xm6zNP-0nZE4peOTBRKx8qGIRQmhOfI6H2uF5jJ2cUg6EOOQWV9EstE5ComdArD2vggTcYiDBUWcCjId6ipzAsfWmlFIF38fyDG4zVOgIvngYaiKQhZZp77FTWqYXsTvMZ7U_8cvo5qdGcsJeanTTiE3CSj6cOVc8odBX94qMPQUwk5RRagdM-1Zbd05B7T7gSa6jHPdzje1xq_GIQr2bnGaIg" alt="Elena Rostova" class="w-24 h-24 rounded-lg object-cover">
+            <span class="font-headline text-headline-md">Elena Rostova</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-sky-tint text-on-sky-tint font-label text-label-sm">Research</span>
+          </button>
+
+          <button type="button" data-person="Devon Brooks — Blocked 1h waiting on staging warehouse read key from Kenji." class="person-tile p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-2 transition-transform duration-avatar-bounce ease-avatar-bounce hover:scale-105">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrAesFfBIgursfkDFJJ4x8HprS9pvMfFrzxPoD4kFagPK6eeg6I3Wj5pqNrwHcoZJEWidUUM9grvsNpLgcui3q6XtJCtNfUbNpG6YTW2CEM20NhBgoapcxjLd9wKhPhdqYbQypv3QNQKHBvxaEgRa8MVpIs1lYoJZw1ng74m57Kzx5lZxsu5P4a2w50YkeNFF1T-XQLfWjzATFCRYVyLx07KzUxGYkD2usi9RRMMUphYcEdmzvQ2" alt="Devon Brooks" class="w-24 h-24 rounded-lg object-cover">
+            <span class="font-headline text-headline-md">Devon Brooks</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-lavender-tint text-on-lavender-tint font-label text-label-sm">Blocked · 1h</span>
+          </button>
+
+          <button type="button" data-person="Maya Patel — Leading Q1 release readiness checklist and partner API docs." class="person-tile p-gutter-md rounded-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col items-center text-center gap-2 transition-transform duration-avatar-bounce ease-avatar-bounce hover:scale-105">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJQDmBFI4LP6yFB95fj_E4jReavaWgDv1UJIFyp_fGQakLdemOMA2-cvzkM-NOlnt4tIZayNNr3J0jS5c270LWI8X25qeIyyxIPOUqJhgwp_q2G3Nw5TjeRDSvJOx3jseUrIZeQWRCdm1RBuGV4zUFcHlKtks56tvFJwcQVnkF2VQO8MRwKQSge_NRi7K7bTuZXfa615qKzP52vPuhTChfv2S_wvlMgHZeLZhSJ5elsALUSI" alt="Maya Patel" class="w-24 h-24 rounded-lg object-cover">
+            <span class="font-headline text-headline-md">Maya Patel</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-lime-tint text-on-lime-tint font-label text-label-sm">On Track</span>
+          </button>
+        </div>
+
+        <div id="c-person-detail" class="p-gutter-md rounded-lg bg-sky-tint text-on-sky-tint font-body text-body-lg">
+          Kenji Sato — Triaging Checkout API latency spike (WR-402, Score 94). Waiting on webhook log replay.
+        </div>
+      </section>
+
+      <!-- Bottom 2-Column Split: Human-Centered Blocker Visualization + Priority Actions -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+        <section class="lg:col-span-6 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg">Who is blocked, and who can unblock?</h2>
+
+          <div class="p-gutter-md rounded-lg bg-coral-tint/60 dark:bg-dark-secondary-container/40 flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus Chen" class="w-12 h-12 rounded-full object-cover">
+              <div>
+                <div class="font-headline text-headline-md">Marcus Chen</div>
+                <div class="font-body text-body-md">Needs PR #814 sign-off</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_forward</span>
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJQDmBFI4LP6yFB95fj_E4jReavaWgDv1UJIFyp_fGQakLdemOMA2-cvzkM-NOlnt4tIZayNNr3J0jS5c270LWI8X25qeIyyxIPOUqJhgwp_q2G3Nw5TjeRDSvJOx3jseUrIZeQWRCdm1RBuGV4zUFcHlKtks56tvFJwcQVnkF2VQO8MRwKQSge_NRi7K7bTuZXfa615qKzP52vPuhTChfv2S_wvlMgHZeLZhSJ5elsALUSI" alt="Jordan Taylor" class="w-12 h-12 rounded-full object-cover">
+              <div>
+                <div class="font-headline text-headline-md">Jordan (You)</div>
+                <button type="button" class="c-action px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm mt-1">Approve Locally</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-lavender-tint/60 dark:bg-dark-surface-container flex flex-wrap items-center justify-between gap-gutter-md">
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAesFfBIgursfkDFJJ4x8HprS9pvMfFrzxPoD4kFagPK6eeg6I3Wj5pqNrwHcoZJEWidUUM9grvsNpLgcui3q6XtJCtNfUbNpG6YTW2CEM20NhBgoapcxjLd9wKhPhdqYbQypv3QNQKHBvxaEgRa8MVpIs1lYoJZw1ng74m57Kzx5lZxsu5P4a2w50YkeNFF1T-XQLfWjzATFCRYVyLx07KzUxGYkD2usi9RRMMUphYcEdmzvQ2" alt="Devon Brooks" class="w-12 h-12 rounded-full object-cover">
+              <div>
+                <div class="font-headline text-headline-md">Devon Brooks</div>
+                <div class="font-body text-body-md">Needs staging warehouse key</div>
+              </div>
+            </div>
+            <span class="material-symbols-outlined text-[24px]" aria-hidden="true">arrow_forward</span>
+            <div class="flex items-center gap-3">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbmlH8XwZDDGZsWj-MlEY_YJjGaESbUwgHncHP6z0AHN-YBBa-Wc5L8DojK0Bn8Yn0Z32RhG41c4_L7krrjsBK6vN693sb20Zw8bfhSa9uHcY_Je3Uak8m7JHNR0hjaVMMeCJ13y48ZmUjCReXKFeoRshpUAO8HUAwNSHbYFYUHX8uBbZK_1sTke-xA8BCe-qztx8lWuJFNVbsoFMoMKbiA12aBslSzd4665sXtwBWZiIIOsQK" alt="Kenji Sato" class="w-12 h-12 rounded-full object-cover">
+              <div>
+                <div class="font-headline text-headline-md">Kenji Sato</div>
+                <button type="button" class="c-action px-3 py-1 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm mt-1">Assign Check</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="lg:col-span-6 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-lg">What should I focus on today?</h2>
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-coral-tint text-on-coral-tint font-mono text-mono-md tabular-nums">94</span>
+              <div>
+                <div class="font-headline text-headline-md">Checkout API latency spike</div>
+                <div class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Kenji Sato · Immediate Attention</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="c-snooze px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm">Snooze</button>
+              <button type="button" class="c-done px-3.5 py-1.5 rounded-full bg-lime-tint text-on-lime-tint font-label text-label-sm">Mark Done</button>
+            </div>
+          </div>
+
+          <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low flex items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+              <span class="px-3 py-1 rounded-full bg-sky-tint text-on-sky-tint font-mono text-mono-md tabular-nums">78</span>
+              <div>
+                <div class="font-headline text-headline-md">Q1 onboarding illustration review</div>
+                <div class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Sara Al-Mansoor · Design Review</div>
+              </div>
+            </div>
+            <div class="flex gap-2">
+              <button type="button" class="c-snooze px-3 py-1.5 rounded-full border border-light-outline-variant font-label text-label-sm">Snooze</button>
+              <button type="button" class="c-done px-3.5 py-1.5 rounded-full bg-lime-tint text-on-lime-tint font-label text-label-sm">Mark Done</button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+
+    <!-- Priority Feed View -->
+    <section id="c-feed" hidden class="p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant">
+      <h2 class="font-headline text-headline-lg mb-2">Priority Feed</h2>
+      <p class="font-body text-body-md mb-4">Deterministic priority stream across all contributors.</p>
+      <button type="button" data-c-nav="dashboard" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Back to People &amp; Pulse</button>
+    </section>
+
+    <!-- Specs Modal -->
+    <div id="c-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-center justify-center p-4">
+      <div class="max-w-lg w-full p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant shadow-2xl flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <h3 id="c-modal-title" class="font-headline text-headline-lg">Specs</h3>
+          <button type="button" id="c-modal-close" class="px-3 py-1 rounded-full bg-sky-tint text-on-sky-tint font-label text-label-sm">Close</button>
+        </div>
+        <p id="c-modal-body" class="font-body text-body-md"></p>
+      </div>
+    </div>
+
+    <div id="c-toast" hidden class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-light-on-surface text-light-surface font-label text-label-sm shadow-xl">
+      Updated local state.
+    </div>
+  </div>
+  <script>
+    (function () {
+      const root = document.documentElement;
+      document.getElementById('c-theme-btn').addEventListener('click', () => {
+        const d = root.classList.toggle('dark');
+        document.getElementById('c-theme-icon').textContent = d ? 'light_mode' : 'dark_mode';
+      });
+      document.querySelectorAll('[data-c-nav]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const isDash = btn.getAttribute('data-c-nav') === 'dashboard';
+          document.getElementById('c-dashboard').hidden = !isDash;
+          document.getElementById('c-feed').hidden = isDash;
+        });
+      });
+      document.querySelectorAll('.person-tile').forEach(tile => {
+        tile.addEventListener('click', () => {
+          document.getElementById('c-person-detail').textContent = tile.getAttribute('data-person');
+        });
+      });
+      const modal = document.getElementById('c-modal');
+      document.getElementById('c-modal-close').addEventListener('click', () => modal.hidden = true);
+      document.getElementById('c-specs-btn').addEventListener('click', () => {
+        document.getElementById('c-modal-title').textContent = 'Concept C — Human Radar Specs';
+        document.getElementById('c-modal-body').textContent = 'Outfit + Plus Jakarta Sans + Geist Mono. Warm cream surfaces, large 96px synthetic portraits, interactive team pulse constellation, and visual Blocked -> Unblocker threads. Strictly non-surveillance.';
+        modal.hidden = false;
+      });
+      document.getElementById('c-search-btn').addEventListener('click', () => {
+        document.getElementById('c-modal-title').textContent = 'Global Search (⌘K)';
+        document.getElementById('c-modal-body').textContent = 'Filter by teammate (Kenji, Marcus, Sara, Elena, Devon, Maya) or priority ID (WR-402, WR-398).';
+        modal.hidden = false;
+      });
+      document.querySelectorAll('.c-done, .c-snooze, .c-action').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const t = document.getElementById('c-toast');
+          t.textContent = btn.classList.contains('c-snooze') ? 'Snoozed for you only (visible to teammates).' : 'Action applied to local WorkRadar state.';
+          t.hidden = false;
+          setTimeout(() => t.hidden = true, 2500);
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>

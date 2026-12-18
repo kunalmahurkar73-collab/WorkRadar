@@ -1,0 +1,2 @@
+# Step 3 acceptance evidence
+16 December 2026: owner accepted Step 3B and authorized Step 4A. Codex reported 55 PASS, 1 NOT VERIFIED (G07), 0 FAIL; no P0 design blocker. Earlier Step 2B discovery and Step 2C explicit invocation support G07; automatic triggering not tested. Documentation readiness only. Preserve original reports locally; no claim of application, model or release tests. Open scoring/reverse mapping, isolation, source permissions, AI dataset/benchmark/budget, privacy and mentor format gates. Historical README acceptance update remains historical.

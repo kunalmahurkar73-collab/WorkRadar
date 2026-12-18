@@ -1,0 +1,790 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SCR-07 — AI Briefing and Supporting Evidence | WorkRadar V4.1</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-pop': '#ACF847',
+        'on-lime-pop': '#1A2E00',
+        'coral-pop': '#FF6B81',
+        'on-coral-pop': '#3D000D',
+        'sky-pop': '#7DD3FC',
+        'on-sky-pop': '#082F49',
+        'solar-pop': '#FDE047',
+        'on-solar-pop': '#422006',
+        'bubblegum-pop': '#F472B6',
+        'on-bubblegum-pop': '#500724',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBDDFF',
+        'light-on-primary-container': '#250059',
+        'light-secondary': '#A93349',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADC',
+        'light-on-secondary-container': '#400010',
+        'light-tertiary': '#2B4800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3FF99',
+        'light-on-tertiary-container': '#102000',
+        'light-focus': '#5300B7',
+        'light-critical': '#BA1A1A',
+        'light-on-critical': '#FFFFFF',
+        'light-critical-container': '#FFDAD6',
+        'light-on-critical-container': '#410002',
+        'light-high': '#A93349',
+        'light-on-high': '#FFFFFF',
+        'light-high-container': '#FFDADC',
+        'light-on-high-container': '#400010',
+        'light-medium': '#713F12',
+        'light-on-medium': '#FFFFFF',
+        'light-medium-container': '#FEF08A',
+        'light-on-medium-container': '#422006',
+        'light-low': '#0369A1',
+        'light-on-low': '#FFFFFF',
+        'light-low-container': '#E0F2FE',
+        'light-on-low-container': '#082F49',
+        'light-blocked': '#9F1239',
+        'light-on-blocked': '#FFFFFF',
+        'light-blocked-container': '#FFE4E6',
+        'light-on-blocked-container': '#4C0519',
+        'light-success': '#2B4800',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3FF99',
+        'light-on-success-container': '#102000',
+        'light-warning': '#854D0E',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF9C3',
+        'light-on-warning-container': '#422006',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#777082',
+        'light-outline-variant': '#CCC3D7',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#250059',
+        'dark-primary-container': '#5B00C5',
+        'dark-on-primary-container': '#EBDDFF',
+        'dark-secondary': '#FFB2B9',
+        'dark-on-secondary': '#400010',
+        'dark-secondary-container': '#891933',
+        'dark-on-secondary-container': '#FFDADC',
+        'dark-tertiary': '#ACF847',
+        'dark-on-tertiary': '#102000',
+        'dark-tertiary-container': '#304F00',
+        'dark-on-tertiary-container': '#D3FF99',
+        'dark-focus': '#ACF847',
+        'dark-critical': '#FFB4AB',
+        'dark-on-critical': '#410002',
+        'dark-critical-container': '#93000A',
+        'dark-on-critical-container': '#FFDAD6',
+        'dark-high': '#FFB2B9',
+        'dark-on-high': '#400010',
+        'dark-high-container': '#891933',
+        'dark-on-high-container': '#FFDADC',
+        'dark-medium': '#FDE047',
+        'dark-on-medium': '#422006',
+        'dark-medium-container': '#713F12',
+        'dark-on-medium-container': '#FEF08A',
+        'dark-low': '#7DD3FC',
+        'dark-on-low': '#082F49',
+        'dark-low-container': '#075985',
+        'dark-on-low-container': '#E0F2FE',
+        'dark-blocked': '#FDA4AF',
+        'dark-on-blocked': '#4C0519',
+        'dark-blocked-container': '#881337',
+        'dark-on-blocked-container': '#FFE4E6',
+        'dark-success': '#ACF847',
+        'dark-on-success': '#102000',
+        'dark-success-container': '#304F00',
+        'dark-on-success-container': '#D3FF99',
+        'dark-warning': '#FDE047',
+        'dark-on-warning': '#422006',
+        'dark-warning-container': '#713F12',
+        'dark-on-warning-container': '#FEF9C3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8E0EE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-on-surface': '#E8E0EE',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'spring-pop': '320ms',
+        'card-hover': '180ms',
+        'drawer-slide': '280ms',
+        'entrance-stagger': '450ms',
+      },
+      transitionDelay: {
+        'spring-pop': '0ms',
+        'card-hover': '0ms',
+        'drawer-slide': '0ms',
+        'entrance-stagger': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'entrance-stagger': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes radarSpin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+    @keyframes radarPulse {
+      0%, 100% { transform: scale(1); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 0.35; }
+    }
+    @keyframes popEnter {
+      0% { opacity: 1; transform: translateY(8px) scale(0.99); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .radar-ring-spin { animation: radarSpin 9s linear infinite; }
+    .radar-halo-pulse { animation: radarPulse 2.8s ease-in-out infinite; }
+    .bento-enter { animation: popEnter 0.4s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .bento-enter-delay-1 { animation: popEnter 0.45s 0.08s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .bento-enter-delay-2 { animation: popEnter 0.45s 0.16s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    @media (prefers-reduced-motion: reduce) {
+      .radar-ring-spin, .radar-halo-pulse, .bento-enter, .bento-enter-delay-1, .bento-enter-delay-2 {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body transition-colors duration-card-hover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl pt-gutter-lg pb-24 flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Consistent WorkRadar V4.1 Floating Pill Navbar -->
+    <header class="sticky top-4 z-30 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+      <div class="flex items-center gap-gutter-md">
+        <a href="../v4-1-pop-intelligence/PopIntelligenceMaster.html" class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">radar</span>
+          </div>
+          <span class="font-headline text-headline-md tracking-tight" data-design-text-token="headline-md">WorkRadar</span>
+        </a>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">
+          SYNTHETIC DEMO DATA · ADVISORY AI
+        </span>
+      </div>
+
+      <nav aria-label="Primary" class="flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high">
+        <a href="../v4-1-pop-intelligence/PopIntelligenceMaster.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Dashboard</a>
+        <a href="../scr-02-priority-feed/PriorityFeed.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Priority Feed</a>
+        <a href="../scr-04-global-search/GlobalSearch.html" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg">Search</a>
+      </nav>
+
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle light and dark theme" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant hover:scale-105 transition-transform duration-spring-pop">
+          <span class="material-symbols-outlined text-[18px]" id="theme-icon" aria-hidden="true">dark_mode</span>
+          <span class="hidden sm:inline font-label text-label-sm" id="theme-label">Dark</span>
+        </button>
+        <button type="button" id="open-specs-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-lg hover:scale-105 transition-transform duration-spring-pop">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span>Specs</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJQDmBFI4LP6yFB95fj_E4jReavaWgDv1UJIFyp_fGQakLdemOMA2-cvzkM-NOlnt4tIZayNNr3J0jS5c270LWI8X25qeIyyxIPOUqJhgwp_q2G3Nw5TjeRDSvJOx3jseUrIZeQWRCdm1RBuGV4zUFcHlKtks56tvFJwcQVnkF2VQO8MRwKQSge_NRi7K7bTuZXfa615qKzP52vPuhTChfv2S_wvlMgHZeLZhSJ5elsALUSI" alt="Jordan Taylor (fictional manager)" class="w-10 h-10 rounded-full object-cover border-2 border-light-primary dark:border-dark-primary">
+      </div>
+    </header>
+
+    <!-- AI Intelligence Hero -->
+    <section aria-label="AI Intelligence Hero" class="bento-enter p-gutter-xl rounded-xl bg-light-primary text-light-on-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-center">
+      <!-- Animated Radar Companion -->
+      <div class="lg:col-span-3 flex flex-col items-center justify-center gap-gutter-md">
+        <div id="radar-orb" class="relative w-36 h-36 flex items-center justify-center">
+          <div class="radar-halo-pulse absolute inset-2 rounded-full bg-lime-pop opacity-30"></div>
+          <div class="radar-ring-spin absolute inset-0 rounded-full border-2 border-dashed border-lime-pop"></div>
+          <div id="radar-core" class="relative w-24 h-24 rounded-full bg-light-surface-container-lowest text-light-primary dark:bg-dark-surface-container-lowest dark:text-dark-primary flex flex-col items-center justify-center shadow-lg transition-transform duration-spring-pop">
+            <span class="material-symbols-outlined text-[36px]" id="radar-icon" aria-hidden="true">radar</span>
+            <span id="radar-mood" class="font-mono text-mono-sm uppercase">Focused</span>
+          </div>
+        </div>
+        <span class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">
+          SIMULATED AI · ADVISORY ONLY
+        </span>
+      </div>
+
+      <!-- Greeting & Briefing Metadata -->
+      <div class="lg:col-span-9 flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div class="flex flex-wrap items-center gap-gutter-xs">
+            <span class="px-3 py-1 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-sm">SCR-07 · AI BRIEFING</span>
+            <span id="briefing-status-chip" class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">Ready · Simulated Snapshot</span>
+          </div>
+          <button type="button" id="btn-refresh-briefing" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-lg hover:scale-105 transition-transform duration-spring-pop">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">refresh</span>
+            <span>Refresh Briefing</span>
+          </button>
+        </div>
+
+        <h1 class="font-display text-display-lg-mobile md:text-display-lg text-balance" data-design-text-token="display-lg">
+          Good morning, Jordan Taylor
+        </h1>
+        <p class="font-body text-body-lg opacity-95 max-w-prose text-pretty">
+          Today’s synthetic briefing highlights one verified staging incident override, one overdue manager sign-off unblocking mobile QA, and two downstream handoffs. Radar explains synthetic records without modifying work or scoring people.
+        </p>
+
+        <!-- Timestamp, Freshness, Source Coverage, Uncertainty -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-gutter-sm">
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface">
+            <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Generated</div>
+            <div id="meta-timestamp" class="font-mono text-mono-md tabular-nums">Dec 16, 09:00 AM PST</div>
+          </div>
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface">
+            <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Data Freshness</div>
+            <div id="meta-freshness" class="font-mono text-mono-md tabular-nums">Snapshot · 14m ago</div>
+          </div>
+          <div class="p-gutter-sm rounded-lg bg-light-surface-container-lowest text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface">
+            <div class="font-label text-label-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Synthetic Coverage</div>
+            <div class="font-mono text-mono-md">7 demo sources</div>
+          </div>
+          <div class="p-gutter-sm rounded-lg bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container">
+            <div class="font-label text-label-sm">Uncertainty &amp; Gaps</div>
+            <div class="font-body text-body-md">Warehouse key ETA unknown</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive AI State Switcher (Prototype Preview Bar) -->
+    <section aria-label="Interactive AI State Preview" class="p-gutter-md rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <span class="material-symbols-outlined text-light-primary dark:text-dark-primary" aria-hidden="true">science</span>
+        <span class="font-label text-label-sm">Preview AI State:</span>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-xs" role="tablist" aria-label="AI Briefing States">
+        <button type="button" role="tab" aria-selected="true" data-ai-state="live" class="ai-state-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Live Briefing (Simulated)</button>
+        <button type="button" role="tab" aria-selected="false" data-ai-state="stale" class="ai-state-btn px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Stale Briefing</button>
+        <button type="button" role="tab" aria-selected="false" data-ai-state="insufficient" class="ai-state-btn px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Insufficient Info</button>
+        <button type="button" role="tab" aria-selected="false" data-ai-state="unavailable" class="ai-state-btn px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">AI Unavailable</button>
+        <button type="button" role="tab" aria-selected="false" data-ai-state="fallback" class="ai-state-btn px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Deterministic Fallback</button>
+      </div>
+    </section>
+
+    <!-- Non-Live State Banners (Stale / Insufficient / Unavailable / Deterministic Fallback) -->
+    <section id="state-banner" hidden class="p-gutter-lg rounded-xl border border-light-outline-variant dark:border-dark-outline-variant flex flex-wrap items-center justify-between gap-gutter-md">
+      <div class="flex items-start gap-gutter-md">
+        <span id="state-banner-icon" class="material-symbols-outlined text-[28px]" aria-hidden="true">warning</span>
+        <div class="flex flex-col gap-1">
+          <h2 id="state-banner-title" class="font-headline text-headline-md">State Title</h2>
+          <p id="state-banner-desc" class="font-body text-body-md max-w-prose">State description.</p>
+        </div>
+      </div>
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="state-retry-btn" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Retry Briefing</button>
+        <button type="button" id="state-fallback-btn" class="px-4 py-2 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm">Use Deterministic List</button>
+      </div>
+    </section>
+
+    <!-- Deterministic Fallback View (Shown when AI is unavailable or fallback selected) -->
+    <section id="deterministic-fallback-panel" hidden class="p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+        <div>
+          <span class="px-3 py-1 rounded-full bg-sky-pop text-on-sky-pop font-label text-label-sm">DETERMINISTIC FALLBACK · NO AI</span>
+          <h2 class="font-headline text-headline-lg mt-2">Rule-Based Priority Order (6-Factor Model)</h2>
+        </div>
+        <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">25 / 25 / 20 / 15 / 10 / 5% · Calibration Pending</span>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+        <a href="../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-402" class="p-gutter-md rounded-lg bg-light-critical-container text-light-on-critical-container dark:bg-dark-critical-container dark:text-dark-on-critical-container flex items-center justify-between gap-gutter-md">
+          <div>
+            <div class="font-mono text-mono-sm">DEMO-402 · VERIFIED OVERRIDE</div>
+            <div class="font-headline text-headline-md">Checkout API p95 latency crossed 480ms</div>
+          </div>
+          <span class="font-mono text-mono-md">OVERRIDE</span>
+        </a>
+        <a href="../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-398" class="p-gutter-md rounded-lg bg-light-critical-container text-light-on-critical-container dark:bg-dark-critical-container dark:text-dark-on-critical-container flex items-center justify-between gap-gutter-md">
+          <div>
+            <div class="font-mono text-mono-sm">DEMO-398 · 84* (PENDING)</div>
+            <div class="font-headline text-headline-md">Approve OAuth token rotation PR #814</div>
+          </div>
+          <span class="font-mono text-mono-md">84*</span>
+        </a>
+        <a href="../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-391" class="p-gutter-md rounded-lg bg-light-high-container text-light-on-high-container dark:bg-dark-high-container dark:text-dark-on-high-container flex items-center justify-between gap-gutter-md">
+          <div>
+            <div class="font-mono text-mono-sm">DEMO-391 · 72* (PENDING)</div>
+            <div class="font-headline text-headline-md">Finalize Q1 onboarding copy &amp; illustration pack</div>
+          </div>
+          <span class="font-mono text-mono-md">72*</span>
+        </a>
+        <a href="../scr-02-priority-feed/PriorityFeed.html" class="p-gutter-md rounded-lg bg-light-medium-container text-light-on-medium-container dark:bg-dark-medium-container dark:text-dark-on-medium-container flex items-center justify-between gap-gutter-md">
+          <div>
+            <div class="font-mono text-mono-sm">DEMO-385 · 54* (PENDING)</div>
+            <div class="font-headline text-headline-md">Review 12 synthetic beta notes on export flow</div>
+          </div>
+          <span class="font-mono text-mono-md">54*</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Main Daily Intelligence Storytelling Bento Grid -->
+    <main id="briefing-main-grid" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg">
+
+      <!-- 1. What should I focus on today? -->
+      <section aria-label="What should I focus on today?" class="bento-enter lg:col-span-7 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-sm">01 · TODAY&#39;S FOCUS</span>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">2 primary items · Advisory only</span>
+        </div>
+        <h2 class="font-headline text-headline-lg text-balance">What should I focus on today?</h2>
+        <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant text-pretty">
+          Start with two same-day items before afternoon release gates: confirm Kenji Sato’s staging rollback check on <span class="font-mono">DEMO-402</span> and clear Marcus Chen’s OAuth sign-off on <span class="font-mono">DEMO-398</span>.
+        </p>
+
+        <!-- Focus Cards with Evidence Citations -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbmlH8XwZDDGZsWj-MlEY_YJjGaESbUwgHncHP6z0AHN-YBBa-Wc5L8DojK0Bn8Yn0Z32RhG41c4_L7krrjsBK6vN693sb20Zw8bfhSa9uHcY_Je3Uak8m7JHNR0hjaVMMeCJ13y48ZmUjCReXKFeoRshpUAO8HUAwNSHbYFYUHX8uBbZK_1sTke-xA8BCe-qztx8lWuJFNVbsoFMoMKbiA12aBslSzd4665sXtwBWZiIIOsQK" alt="Kenji Sato (fictional)" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="font-label text-label-sm">Kenji Sato (Fictional)</div>
+                <div class="font-mono text-mono-sm text-light-critical dark:text-dark-critical">DEMO-402 · OVERRIDE</div>
+              </div>
+            </div>
+            <p class="font-body text-body-md">Webhook retry loop in staging v2.14 pushed p95 latency past 480ms.</p>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-ev-id="PD-8841" class="ev-cite-btn px-2.5 py-1 rounded-full bg-coral-pop text-on-coral-pop font-mono text-mono-sm">PagerDuty · PD-8841</button>
+              <button type="button" data-ev-id="GH-819" class="ev-cite-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm border border-light-outline-variant">GitHub · PR #819</button>
+            </div>
+          </article>
+
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus Chen (fictional)" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="font-label text-label-sm">Marcus Chen (Fictional)</div>
+                <div class="font-mono text-mono-sm text-light-critical dark:text-dark-critical">DEMO-398 · 84* (Pending)</div>
+              </div>
+            </div>
+            <p class="font-body text-body-md">Security checklist complete; awaiting manager sign-off to unblock mobile QA.</p>
+            <div class="flex flex-wrap items-center gap-1.5">
+              <button type="button" data-ev-id="GH-814" class="ev-cite-btn px-2.5 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">GitHub · PR #814</button>
+              <button type="button" data-ev-id="ADO-398" class="ev-cite-btn px-2.5 py-1 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container font-mono text-mono-sm border border-light-outline-variant">Azure DevOps · #398</button>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 2. What requires immediate attention? -->
+      <section aria-label="What requires immediate attention?" class="bento-enter-delay-1 lg:col-span-5 p-gutter-xl rounded-xl bg-light-critical-container text-light-on-critical-container dark:bg-dark-critical-container dark:text-dark-on-critical-container flex flex-col justify-between gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-light-critical text-light-on-critical dark:bg-dark-critical dark:text-dark-on-critical font-label text-label-sm">02 · IMMEDIATE ATTENTION</span>
+          <span class="material-symbols-outlined" aria-hidden="true">priority_high</span>
+        </div>
+        <div>
+          <div class="font-display text-display-xl-mobile md:text-display-xl tabular-nums">02</div>
+          <h2 class="font-headline text-headline-lg mt-1">Same-Day Release Gates</h2>
+        </div>
+        <p class="font-body text-body-md text-pretty">
+          <span class="font-bold">DEMO-402</span> carries a verified critical-incident override (no numeric score) due today at 4:00 PM. <span class="font-bold">DEMO-398</span> scores 84* (illustrative, pending calibration) due today at 5:30 PM.
+        </p>
+        <div class="flex flex-wrap items-center gap-gutter-sm">
+          <a href="../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-402" class="px-4 py-2 rounded-full bg-light-surface-container-lowest text-light-on-surface font-label text-label-sm">Inspect DEMO-402</a>
+          <button type="button" data-ev-id="JIRA-402" class="ev-cite-btn px-3.5 py-2 rounded-full bg-light-critical text-light-on-critical font-mono text-mono-sm">Jira · DEMO-402</button>
+        </div>
+      </section>
+
+      <!-- 3. What changed today? -->
+      <section aria-label="What changed today?" class="bento-enter-delay-1 lg:col-span-6 p-gutter-xl rounded-xl bg-light-low-container text-light-on-low-container dark:bg-dark-low-container dark:text-dark-on-low-container flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-sky-pop text-on-sky-pop font-label text-label-sm">03 · WHAT CHANGED TODAY</span>
+          <span class="font-mono text-mono-sm">07:45 AM – 09:12 AM</span>
+        </div>
+        <h2 class="font-headline text-headline-lg">Three Synthetic Snapshot Updates</h2>
+        <ul class="flex flex-col gap-gutter-sm">
+          <li class="p-gutter-md rounded-lg bg-light-surface-container-lowest text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQQJyWgvPOuwt9XObvcQ1ZUB5Aj2pqcfbBXZJUfPvaPKsEZuVDmv0fH4nuJTRxTEQ2cDuY3nU2F8hZk8TcFJ9J-WwZYbBOjYmjGI14ORgVzhzJcijqvnJEvPNIDHETDuqJnqfQCsXj7MyGhCz0rclWzWFedQNcMCDreTIiVt30bvgtEFCNqgnY9gh-9yr4yY8m8rJX3V5DYLLx5rErUFXTOWwgdn1ZB-UItkDdPVK_eD_YuA" alt="Sara Al-Mansoor (fictional)" class="w-9 h-9 rounded-full object-cover">
+              <div>
+                <div class="font-label text-label-sm">Sara Al-Mansoor shared 6 onboarding frames</div>
+                <div class="font-body text-body-md">Ready for localization handoff (DEMO-391 · 72* pending)</div>
+              </div>
+            </div>
+            <button type="button" data-ev-id="CONF-391" class="ev-cite-btn px-2.5 py-1 rounded-full bg-sky-pop text-on-sky-pop font-mono text-mono-sm">Confluence · v4</button>
+          </li>
+          <li class="p-gutter-md rounded-lg bg-light-surface-container-lowest text-light-on-surface dark:bg-dark-surface-container dark:text-dark-on-surface flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgsTVEd1-iehhkz2uihtbv8Xm6zNP-0nZE4peOTBRKx8qGIRQmhOfI6H2uF5jJ2cUg6EOOQWV9EstE5ComdArD2vggTcYiDBUWcCjId6ipzAsfWmlFIF38fyDG4zVOgIvngYaiKQhZZp77FTWqYXsTvMZ7U_8cvo5qdGcsJeanTTiE3CSj6cOVc8odBX94qMPQUwk5RRagdM-1Zbd05B7T7gSa6jHPdzje1xq_GIQr2bnGaIg" alt="Elena Rostova (fictional)" class="w-9 h-9 rounded-full object-cover">
+              <div>
+                <div class="font-label text-label-sm">Elena Rostova grouped 12 beta export notes</div>
+                <div class="font-body text-body-md">Three recurring CSV themes logged (DEMO-385 · 54* pending)</div>
+              </div>
+            </div>
+            <button type="button" data-ev-id="XLS-385" class="ev-cite-btn px-2.5 py-1 rounded-full bg-solar-pop text-on-solar-pop font-mono text-mono-sm">Excel · Sheet 12</button>
+          </li>
+        </ul>
+      </section>
+
+      <!-- 4. Who is blocked and why? -->
+      <section aria-label="Who is blocked and why?" class="bento-enter-delay-2 lg:col-span-6 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <span class="px-3 py-1 rounded-full bg-bubblegum-pop text-on-bubblegum-pop font-label text-label-sm">04 · WHO IS BLOCKED &amp; WHY</span>
+          <a href="../scr-08-blocker-radar/BlockerHumanRadar.html" class="font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">Open Human Radar →</a>
+        </div>
+        <h2 class="font-headline text-headline-lg">Two Active Teammate Blockers</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-md">
+          <div class="p-gutter-md rounded-lg bg-light-blocked-container text-light-on-blocked-container dark:bg-dark-blocked-container dark:text-dark-on-blocked-container flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus Chen (fictional)" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="font-label text-label-sm">Marcus Chen</div>
+                <div class="font-mono text-mono-sm">Blocked 3h · DEMO-398</div>
+              </div>
+            </div>
+            <p class="font-body text-body-md">Waiting on manager sign-off for OAuth PR #814 before mobile QA.</p>
+            <button type="button" data-ev-id="GH-814" class="ev-cite-btn self-start px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm">Inspect Evidence</button>
+          </div>
+          <div class="p-gutter-md rounded-lg bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container flex flex-col gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAesFfBIgursfkDFJJ4x8HprS9pvMfFrzxPoD4kFagPK6eeg6I3Wj5pqNrwHcoZJEWidUUM9grvsNpLgcui3q6XtJCtNfUbNpG6YTW2CEM20NhBgoapcxjLd9wKhPhdqYbQypv3QNQKHBvxaEgRa8MVpIs1lYoJZw1ng74m57Kzx5lZxsu5P4a2w50YkeNFF1T-XQLfWjzATFCRYVyLx07KzUxGYkD2usi9RRMMUphYcEdmzvQ2" alt="Devon Brooks (fictional)" class="w-10 h-10 rounded-full object-cover">
+              <div>
+                <div class="font-label text-label-sm">Devon Brooks</div>
+                <div class="font-mono text-mono-sm">Blocked 1h · DEMO-374</div>
+              </div>
+            </div>
+            <p class="font-body text-body-md">Waiting on read-only staging warehouse key from Kenji Sato.</p>
+            <button type="button" data-ev-id="OUT-374" class="ev-cite-btn self-start px-2.5 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm">Outlook · Thread</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Evidence-Backed Recommendations Ledger -->
+      <section aria-label="Evidence-Backed Recommendations" class="lg:col-span-12 p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+        <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+          <div>
+            <span class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm">EVIDENCE LEDGER · ADVISORY ONLY</span>
+            <h2 class="font-headline text-headline-lg mt-2">Expandable Citations &amp; Conflicting Signals</h2>
+          </div>
+          <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Click any citation to open record drawer</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-gutter-md">
+          <!-- Expandable Evidence Card 1 -->
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-critical-container text-light-on-critical-container font-mono text-mono-sm">DEMO-402 · PagerDuty + GitHub + Jira</span>
+              <span class="font-mono text-mono-sm">Freshness: 14m ago</span>
+            </div>
+            <h3 class="font-headline text-headline-md">Pause staging v2.14 rollout until p95 &lt; 250ms</h3>
+            <p class="font-body text-body-md">Supporting: PD-8841 trace shows retry loop. Conflicting: PR #819 hotfix passed unit tests but lacks staging load test. Missing: Customer SLA impact not in synthetic snapshot.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-ev-id="PD-8841" class="ev-cite-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Open Evidence Drawer</button>
+              <a href="../scr-08-blocker-radar/BlockerHumanRadar.html?item=DEMO-402" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant font-label text-label-sm">Investigate Blocker</a>
+            </div>
+          </article>
+
+          <!-- Expandable Evidence Card 2 -->
+          <article class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col gap-gutter-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-high-container text-light-on-high-container font-mono text-mono-sm">DEMO-398 · GitHub + Azure DevOps</span>
+              <span class="font-mono text-mono-sm">Freshness: 28m ago</span>
+            </div>
+            <h3 class="font-headline text-headline-md">Review OAuth PR #814 security checklist</h3>
+            <p class="font-body text-body-md">Supporting: Checklist #14 signed off in Azure DevOps. Missing: Mobile QA regression window duration after merge is not specified. Advisory only — human approval required.</p>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" data-ev-id="GH-814" class="ev-cite-btn px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Open Evidence Drawer</button>
+              <a href="../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-398" class="px-3 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant font-label text-label-sm">Open Work Item</a>
+            </div>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <!-- Contextual Evidence Drawer -->
+    <aside id="evidence-drawer" hidden aria-label="Contextual Evidence Drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col justify-between gap-gutter-md overflow-y-auto">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span id="ev-source-badge" class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">SYNTHETIC SOURCE</span>
+          <button type="button" id="close-ev-drawer" class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Close</button>
+        </div>
+        <h3 id="ev-title" class="font-headline text-headline-lg">Record Title</h3>
+        <div id="ev-meta" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Timestamp · Freshness</div>
+        <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col gap-2">
+          <div class="font-label text-label-sm">Synthetic Record Excerpt</div>
+          <p id="ev-body" class="font-body text-body-md">Excerpt text.</p>
+        </div>
+        <div class="p-gutter-md rounded-lg bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container flex flex-col gap-1">
+          <div class="font-label text-label-sm">Uncertainty &amp; Missing Info</div>
+          <p id="ev-gap" class="font-body text-body-md">Gap text.</p>
+        </div>
+      </div>
+      <div class="flex flex-wrap items-center gap-gutter-sm pt-gutter-md border-t border-light-outline-variant dark:border-dark-outline-variant">
+        <a id="ev-work-link" href="../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-402" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">Open Work Item Details</a>
+        <a href="../scr-08-blocker-radar/BlockerHumanRadar.html" class="px-4 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Open Human Radar</a>
+      </div>
+    </aside>
+
+    <!-- Specs Drawer -->
+    <div id="specs-drawer" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-md overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-sm">SCR-07 · SPECS &amp; MOTION</span>
+        <button type="button" id="close-specs-btn" class="px-3 py-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Close</button>
+      </div>
+      <h3 class="font-headline text-headline-lg">AI Briefing &amp; Supporting Evidence</h3>
+      <p class="font-body text-body-md">All AI claims cite synthetic records from Jira, Azure DevOps, Outlook, GitHub, Excel, Confluence, and PagerDuty. Simulated prototype intelligence never modifies work or scores employees.</p>
+      <div class="p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-high flex flex-col gap-2 font-mono text-mono-sm">
+        <div><strong>Radar Ring Spin:</strong> 9000ms linear infinite (disabled under reduced-motion)</div>
+        <div><strong>Radar Halo Pulse:</strong> 2800ms ease-in-out infinite</div>
+        <div><strong>Briefing Reveal:</strong> 400ms cubic-bezier(0.34, 1.56, 0.64, 1)</div>
+        <div><strong>Evidence Drawer:</strong> 280ms cubic-bezier(0.16, 1, 0.3, 1)</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      const evidenceRecords = {
+        "PD-8841": {
+          badge: "PagerDuty Sample · PD-8841",
+          title: "Staging Checkout API p95 Latency > 480ms",
+          meta: "Dec 16, 07:45 AM PST · Freshness: 14m ago · Linked: DEMO-402",
+          body: "Synthetic telemetry trace #8841 recorded payment webhook retry loops in staging v2.14. Verified critical-incident override applied without numeric scoring.",
+          gap: "Missing: Production traffic impact is not applicable; warehouse key ETA remains unknown.",
+          link: "../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-402"
+        },
+        "GH-819": {
+          badge: "GitHub Sample · PR #819",
+          title: "Webhook Retry Cap Hotfix (Staging)",
+          meta: "Dec 16, 08:05 AM PST · Freshness: 14m ago · Linked: DEMO-402",
+          body: "Kenji Sato opened PR #819 capping retry backoff at 3 attempts. Unit tests pass; staging load verification pending.",
+          gap: "Conflicting signal: Unit tests green, but staging load test has not completed.",
+          link: "../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-402"
+        },
+        "JIRA-402": {
+          badge: "Jira Sample · DEMO-402",
+          title: "Release Train Gate — Staging Triage",
+          meta: "Dec 16, 07:50 AM PST · Freshness: 14m ago · Linked: DEMO-402",
+          body: "Release train gate flagged DEMO-402 as a verified critical-incident override due today at 4:00 PM.",
+          gap: "Advisory only · Override bypasses deterministic 6-factor scoring.",
+          link: "../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-402"
+        },
+        "GH-814": {
+          badge: "GitHub Sample · PR #814",
+          title: "OAuth Token Rotation Pull Request",
+          meta: "Dec 16, 06:15 AM PST · Freshness: 28m ago · Linked: DEMO-398",
+          body: "Marcus Chen requested manager sign-off on PR #814. Security checklist #14 is marked complete; mobile QA is paused 3h waiting on approval.",
+          gap: "Missing: Estimated mobile QA duration post-merge is not recorded.",
+          link: "../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-398"
+        },
+        "ADO-398": {
+          badge: "Azure DevOps Sample · #398",
+          title: "Security Checklist #14 Sign-Off Gate",
+          meta: "Dec 16, 08:30 AM PST · Freshness: 28m ago · Linked: DEMO-398",
+          body: "Automated security checklist #14 passed in synthetic Azure DevOps pipeline; awaits Jordan Taylor's human approval.",
+          gap: "Illustrative score 84* remains calibration pending.",
+          link: "../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-398"
+        },
+        "CONF-391": {
+          badge: "Confluence Sample · v4",
+          title: "Q1 Onboarding Copy & Illustration Pack",
+          meta: "Dec 16, 09:12 AM PST · Freshness: 12m ago · Linked: DEMO-391",
+          body: "Sara Al-Mansoor published 6 updated onboarding illustration frames and microcopy strings for localization handoff.",
+          gap: "Illustrative score 72* (60-79 High) pending calibration.",
+          link: "../scr-03-work-item-details/WorkItemDetails.html?item=DEMO-391"
+        },
+        "XLS-385": {
+          badge: "Excel Sample · Sheet 12",
+          title: "Beta Export Flow Discovery Notes",
+          meta: "Dec 16, 08:40 AM PST · Freshness: 20m ago · Linked: DEMO-385",
+          body: "Elena Rostova grouped 12 synthetic beta notes into three recurring CSV export themes.",
+          gap: "Illustrative score 54* (40-59 Medium) pending calibration.",
+          link: "../scr-02-priority-feed/PriorityFeed.html"
+        },
+        "OUT-374": {
+          badge: "Outlook Sample · Thread #374",
+          title: "Staging Warehouse Read Key Request",
+          meta: "Dec 16, 08:00 AM PST · Freshness: 1h ago · Linked: DEMO-374",
+          body: "Devon Brooks emailed Kenji Sato requesting a read-only staging warehouse key for Q4 cohort backfill.",
+          gap: "Missing: Kenji's ETA for provisioning key while triaging DEMO-402.",
+          link: "../scr-08-blocker-radar/BlockerHumanRadar.html?item=DEMO-374"
+        }
+      };
+
+      const drawer = document.getElementById("evidence-drawer");
+      document.querySelectorAll(".ev-cite-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          const rec = evidenceRecords[btn.getAttribute("data-ev-id")];
+          if (!rec) return;
+          document.getElementById("ev-source-badge").textContent = rec.badge;
+          document.getElementById("ev-title").textContent = rec.title;
+          document.getElementById("ev-meta").textContent = rec.meta;
+          document.getElementById("ev-body").textContent = rec.body;
+          document.getElementById("ev-gap").textContent = rec.gap;
+          document.getElementById("ev-work-link").href = rec.link;
+          drawer.hidden = false;
+        });
+      });
+      document.getElementById("close-ev-drawer").addEventListener("click", () => drawer.hidden = true);
+
+      // AI State Switcher
+      const stateBanner = document.getElementById("state-banner");
+      const fallbackPanel = document.getElementById("deterministic-fallback-panel");
+      const mainGrid = document.getElementById("briefing-main-grid");
+      const radarMood = document.getElementById("radar-mood");
+      const statusChip = document.getElementById("briefing-status-chip");
+
+      function setAIState(state) {
+        document.querySelectorAll(".ai-state-btn").forEach(b => {
+          const active = b.getAttribute("data-ai-state") === state;
+          b.setAttribute("aria-selected", active ? "true" : "false");
+          b.className = active
+            ? "ai-state-btn px-3.5 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm"
+            : "ai-state-btn px-3.5 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm";
+        });
+
+        stateBanner.hidden = true;
+        fallbackPanel.hidden = true;
+        mainGrid.hidden = false;
+        radarMood.textContent = "Focused";
+        statusChip.textContent = "Ready · Simulated Snapshot";
+
+        if (state === "stale") {
+          stateBanner.hidden = false;
+          stateBanner.className = "p-gutter-lg rounded-xl bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md";
+          document.getElementById("state-banner-icon").textContent = "schedule";
+          document.getElementById("state-banner-title").textContent = "Stale Briefing Snapshot (Generated 4h ago)";
+          document.getElementById("state-banner-desc").textContent = "New synthetic updates may have arrived since 05:00 AM PST. Refresh to re-scan or switch to the deterministic priority list.";
+          radarMood.textContent = "Stale";
+          statusChip.textContent = "Stale · 4h old";
+        } else if (state === "insufficient") {
+          stateBanner.hidden = false;
+          stateBanner.className = "p-gutter-lg rounded-xl bg-light-warning-container text-light-on-warning-container dark:bg-dark-warning-container dark:text-dark-on-warning-container border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md";
+          document.getElementById("state-banner-icon").textContent = "help";
+          document.getElementById("state-banner-title").textContent = "Insufficient Source Information";
+          document.getElementById("state-banner-desc").textContent = "Missing staging warehouse key ETA and mobile QA window duration. Radar will not fabricate estimates.";
+          radarMood.textContent = "Uncertain";
+          statusChip.textContent = "Partial Coverage";
+        } else if (state === "unavailable") {
+          stateBanner.hidden = false;
+          stateBanner.className = "p-gutter-lg rounded-xl bg-light-error-container text-light-on-error-container dark:bg-dark-error-container dark:text-dark-on-error-container border border-light-outline-variant flex flex-wrap items-center justify-between gap-gutter-md";
+          document.getElementById("state-banner-icon").textContent = "cloud_off";
+          document.getElementById("state-banner-title").textContent = "Simulated AI Briefing Unavailable";
+          document.getElementById("state-banner-desc").textContent = "Advisory summarization is temporarily paused. Retry or view the deterministic 6-factor fallback list below.";
+          mainGrid.hidden = true;
+          fallbackPanel.hidden = false;
+          radarMood.textContent = "Offline";
+          statusChip.textContent = "AI Unavailable";
+        } else if (state === "fallback") {
+          mainGrid.hidden = true;
+          fallbackPanel.hidden = false;
+          radarMood.textContent = "Calm";
+          statusChip.textContent = "Deterministic Mode";
+        }
+      }
+
+      document.querySelectorAll(".ai-state-btn").forEach(btn => {
+        btn.addEventListener("click", () => setAIState(btn.getAttribute("data-ai-state")));
+      });
+      document.getElementById("state-retry-btn").addEventListener("click", () => {
+        radarMood.textContent = "Scanning";
+        setTimeout(() => setAIState("live"), 350);
+      });
+      document.getElementById("state-fallback-btn").addEventListener("click", () => setAIState("fallback"));
+      document.getElementById("btn-refresh-briefing").addEventListener("click", () => {
+        radarMood.textContent = "Scanning";
+        statusChip.textContent = "Scanning 7 sources...";
+        setTimeout(() => {
+          setAIState("live");
+          document.getElementById("meta-freshness").textContent = "Snapshot · Just now";
+        }, 450);
+      });
+
+      // Specs & Theme
+      const specsDrawer = document.getElementById("specs-drawer");
+      document.getElementById("open-specs-btn").addEventListener("click", () => specsDrawer.hidden = false);
+      document.getElementById("close-specs-btn").addEventListener("click", () => specsDrawer.hidden = true);
+
+      const themeBtn = document.getElementById("theme-toggle-btn");
+      function applyTheme(isDark) {
+        document.documentElement.classList.toggle("dark", isDark);
+        document.getElementById("theme-icon").textContent = isDark ? "light_mode" : "dark_mode";
+        document.getElementById("theme-label").textContent = isDark ? "Light" : "Dark";
+      }
+      try {
+        if (localStorage.getItem("wr_theme") === "dark") applyTheme(true);
+      } catch (e) {}
+      themeBtn.addEventListener("click", () => {
+        const next = !document.documentElement.classList.contains("dark");
+        applyTheme(next);
+        try { localStorage.setItem("wr_theme", next ? "dark" : "light"); } catch (e) {}
+      });
+      document.addEventListener("keydown", (e) => {
+        if (e.key === "Escape") { drawer.hidden = true; specsDrawer.hidden = true; }
+      });
+    })();
+  </script>
+
+
+</body></html>

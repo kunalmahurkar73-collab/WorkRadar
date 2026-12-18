@@ -1,0 +1,133 @@
+# WorkRadar Step 4G.2E — final audit consolidation
+
+## 1. Executive summary
+
+**READY WITH CONDITIONS for a Step 5A.1 authorization decision.** The project has an approved product baseline, a frozen V4.1 Pop Intelligence design direction, and enough documented R1 boundaries to propose a limited scaffolding increment. **Step 5A.1 is not yet authorized.** The required synthetic demo isolation ADR must be approved before build, and dataset, scoring, source permission, AI, privacy, and release gates remain open at their stated milestones.
+
+This report consolidates the accepted Step 4G.2A–2D audit coverage. It does not close their findings or turn planned tests into executed evidence.
+
+## 2. Consolidated audit coverage
+
+| Evidence category       | What is supported                                                                                                                                                              | Limit                                                                                        |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | -------------------------------------------------------------------------------------------- |
+| Document inspection     | 4G.2A–2D reviewed governance, standards, design specifications, AI plans, backlog and traceability.                                                                            | Document consistency does not establish working behavior.                                    |
+| Source-level inspection | 4G.2B inspected 14 screen and eight component HTML references; 4G.2C parsed both JSONL files.                                                                                  | No rendered browser or production application test.                                          |
+| File integrity          | [STATUS.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/STATUS.md) records Step 4F’s 123 staging and 122 installed checksum passes, zero failures. | Reported Step 4F evidence; not rerun here.                                                   |
+| Step 3B                 | STATUS records **55 PASS, 1 NOT VERIFIED**.                                                                                                                                    | Underlying Step 3B checks were not rerun here.                                               |
+| Evaluation structure    | 120 development + 60 held-out-candidate records parsed as JSON; IDs unique across files.                                                                                       | Draft cases are unexecuted; semantic quality and independent holdout approval remain open.   |
+| Acceptance tests        | 137 named planned test IDs identified in 4G.2D.                                                                                                                                | **Zero executed application tests** established by these audits.                             |
+| Step 4G.1               | Earlier bounded report documented inventory and limits.                                                                                                                        | It explicitly did not complete the comprehensive audit; 4G.2A–2D supplied the later batches. |
+
+## 3. Current authoritative baseline
+
+The original [assignment]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/Requirements/Assignment.txt) governs submission. Master PRD v3.0 is a historical snapshot read with the approved v3.0.1 delta in [PRD_ACCEPTANCE_RECORD.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/docs/06-delivery/PRD_ACCEPTANCE_RECORD.md) and [PRODUCT_DECISIONS.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/docs/01-product/PRODUCT_DECISIONS.md). D56–D66 supersede conflicting older planning text. The frozen visual authority is WorkRadar V4.1 Pop Intelligence.
+
+| Baseline count                               | Audit basis                                   | Status                                             |
+| -------------------------------------------- | --------------------------------------------- | -------------------------------------------------- |
+| 66 approved decisions, D01–D66               | 4G.2A parsed 66 unique IDs                    | **PASS** for register and approval record          |
+| 19 R1 FRs; 64 total FRs                      | Release matrix and FR register, 4G.2A/2D      | **PASS** for documented allocation                 |
+| 25 NFRs; 25 AIRs                             | Requirement registers, 4G.2C/2D               | **PASS** for documented counts                     |
+| 10 engineering standards                     | Complete standards inspection, 4G.2A          | **PASS** for presence/review                       |
+| 14 screen references; eight component sheets | Step 4F inventory and 4G.2B source inspection | **PASS** for presence                              |
+| 40 UX entries, UX-021–060                    | 4G.2D unique-ID check                         | **PASS** for register                              |
+| 137 named planned test IDs                   | 4G.2D catalogue count                         | **PASS** as plans; none executed                   |
+| 180 draft AI cases                           | 4G.2C local JSONL parse: 120 + 60             | **PASS** structurally; independent validation open |
+
+[R1]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/docs/06-delivery/RELEASE_SCOPE_MATRIX.md) remains the isolated synthetic assignment demo with genuine daily AI briefing and labeled fallback. R2 authenticated persistence and enterprise workflows, R3 authorized live read-only integrations and pilot operations, and R4 commercial capabilities remain deferred. Supabase planning and implementation stay in workshop Steps 9–10.
+
+## 4. Deduplicated findings register
+
+“Open” retains the source register’s meaning; a specification or exported asset is not runtime acceptance. Roles and evidence below are proposed closure assignments.
+
+| Existing ID                 | Finding                                                                                     | Severity/status          | Resolution; responsible role                                              | Milestone and closure evidence                        | Blocking gate          |
+| --------------------------- | ------------------------------------------------------------------------------------------- | ------------------------ | ------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------- |
+| AUD-001/003, D56            | Older PRD wording expands “MVP” into R2                                                     | P1 · Open disposition    | Reconcile scope note; product owner                                       | Before Step 5 scope approval; reviewed R1 mapping     | R1 scope               |
+| AUD-059, D64                | Demo isolation design unapproved                                                            | P1 · Open                | Approve ADR and actor/session contract; architect/security                | **Before 5A.1**; ADR plus two-session test plan       | Scaffolding            |
+| AUD-070/071                 | Bidirectional traceability and detailed tests incomplete                                    | P1 · Open                | Map requirement → responsibility → test → evidence; product/QA            | Before affected increments; reviewed matrix           | Affected build         |
+| AUD-029/030/033, UX-060     | Scoring and fixture values need reconciliation                                              | P1 · Open                | Calibrate factors and canonical record contract; product/QA               | Before 5A.3/4; boundary and fixture assertions        | Data/scoring           |
+| UX-060                      | DEMO-402 `OVERRIDE` conflicts with SCR-01 `94*`; DEMO-391 `72*` conflicts with SCR-01 `78*` | P1 · Open                | Approve canonical values without inventing facts; product/design/QA       | Before 5A.3; cross-screen checks                      | Data-driven UI         |
+| UX-021/050, AUD-043         | 09:00 briefing includes 09:12 evidence                                                      | P1 · Open                | Snapshot cutoff and entailment contract; AI/product                       | Before 5A.8/9; late-evidence rejection                | AI briefing            |
+| AUD-049/050/056/057, UX-033 | Source permissions and action authority incomplete                                          | P1 · Open                | Define R1 actor/source policy and local overlay rules; architect/security | Before 5A.6/7/8; direct-ID, action-denial tests       | Affected features      |
+| UX-023–027/029–35/041–47    | Shared state, routes, counts, snooze, Done and Undo are prototype-local                     | P1 · Open                | Record-specific state and routing contracts; engineering                  | 5A.5–7; cross-screen and two-actor tests              | Affected features      |
+| AUD-035/040/041/043, D63    | Draft eval quality, security fixtures and held-out independence unapproved                  | P1 · Open                | Independent review and sealed holdout; AI/QA/security                     | Before 5A.9; signed dataset review                    | Runtime AI             |
+| AUD-039/068, D62            | Benchmark/provider and numeric budget absent                                                | P1 · Open                | Comparable benchmark, verified terms and budget; product/AI               | Before 5A.9; results and approval                     | Runtime AI             |
+| UX-038/039/050              | Real model, cancellation, fallback and freshness unimplemented                              | P1 · Open                | Implement after AI gates; engineering/AI                                  | 5A.9/5B; genuine-call and outage evidence             | R1 acceptance          |
+| UX-028/040/052/054/058, D66 | Asset rights and portability unresolved                                                     | P1/P2 · Conditional/Open | Rights review or approved replacements; product/rights/engineering        | Before public share; asset inventory and bundle check | GitHub/Vercel          |
+| UX-048/049/055–59           | Responsive/accessibility/motion evidence absent                                             | P1/P2 · Open             | Browser and assistive-technology checks; QA/frontend                      | 5A.10/5B; dated results at required widths            | Release                |
+| D66, PRIV-01–06             | Public privacy verification not performed                                                   | P1 · Open                | Contextual scan of staged and deployed material; security/product         | Steps 6/7; redacted evidence and signoff              | Publication/deployment |
+
+No P0 is established by the read-only audit. An actual critical privacy, authorization or factual failure is a release blocker under [RELEASE_CRITERIA.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/docs/06-delivery/RELEASE_CRITERIA.md).
+
+## 5–6. Proposed R1 synthetic demo isolation ADR
+
+**Proposed decision, not approved:** use **A — browser-local, actor-scoped synthetic action state**, with a **stateless server AI endpoint that reconstructs and authorizes its context from approved canonical synthetic fixtures**. The client must not be able to submit arbitrary records or claim a privileged role to the AI endpoint. A demo viewer switch is a presentation control, not production authentication. This keeps R1 local actions separate from immutable source snapshots and avoids a premature database.
+
+| Option                                                               | Isolation, API and shared-state behavior                                                                                                                                                                        | Durability, Vercel and migration trade-off                                                                                                                                                                                                               |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **A. Browser-only local state — recommended for R1 action overlays** | Separate browser storage per session/profile; key local state by demo actor and record ID. Server endpoints must independently select permitted canonical synthetic records. Direct API tests remain necessary. | Reload and same-profile tabs can retain state if storage is chosen accordingly; tab concurrency needs version/conflict handling. Reset clears local state. Low cost/complexity; no cross-device persistence. Steps 9–10 can replace the storage adapter. |
+| **B. Server in-memory sessions**                                     | Server controls state and actor identity more directly.                                                                                                                                                         | **Unsuitable as a durability assumption on Vercel/serverless:** instances may differ or disappear; reload/tab behavior and expiration become unreliable without sticky infrastructure.                                                                   |
+| **C. Opaque session plus isolated server state abstraction**         | Stronger server-mediated action state, direct-API enforcement and audit potential. The identifier alone is **not authorization**; server validates scope on each request.                                       | Needs durable or shared backing to work across serverless instances. A temporary external store adds cost, operations and a separately approved dependency; storage adapter can later migrate to Supabase.                                               |
+| **D. Early database persistence**                                    | Strongest cross-tab/session concurrency and audit potential.                                                                                                                                                    | Introduces R2 persistence and migration/RLS work before workshop Steps 9–10; not justified for R1.                                                                                                                                                       |
+
+For A, the ADR must specify session identity semantics, actor separation, local storage lifetime, reset behavior, same-tab and multi-tab conflict rules, action versioning, synthetic audit-event scope, and the server AI context allowlist. Browser-local state supports **demo isolation**, not enterprise identity assurance. If R1 later requires state shared across devices or reliable server-side audit, revisit C and obtain approval for its external store before adoption.
+
+## 7. Pre-build documentation correction plan
+
+No file is being edited in this audit.
+
+| Timing                            | Exact file and section to correct or add                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Before scaffolding**            | Approve an R1 isolation ADR referenced by [docs/07-engineering/ARCHITECTURE_RULES.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/docs/07-engineering/ARCHITECTURE_RULES.md) “Isolation and persistence.” Update [STATUS.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/STATUS.md) only at the authorized checkpoint; it currently says Step 4G acceptance/no build authorization.                                                                                                                                                                   |
+| **Before affected features**      | Reconcile historical MVP language in `docs/PRD.md` “MVP Scope” and “Must-have” against `RELEASE_SCOPE_MATRIX.md`; clarify source/action authority in `docs/03-architecture/SOURCE_OF_TRUTH_MATRIX.md` and `docs/05-quality/ROLE_PERMISSION_MATRIX.md`; correct `design/data/SYNTHETIC_DATASET.md` and affected screen/data mappings only through approved design-data disposition; calibrate `docs/04-ai/PRIORITIZATION_MODEL.md`; complete `docs/02-requirements/REQUIREMENTS_TRACEABILITY.md` and refine `docs/05-quality/TEST_CASE_CATALOGUE.md`. Preserve frozen visual layout while resolving data text. |
+| **Before runtime AI**             | Document snapshot cutoff and entailment separately in `docs/04-ai/PROMPT_SPECIFICATIONS.md` and evaluation plan/rubrics; record D51’s 180-case precedence over D28’s historical 150 in AI planning material where ambiguous; complete independent dataset, benchmark and budget records.                                                                                                                                                                                                                                                                                                                      |
+| **Before publication/deployment** | Apply `design/ASSET_PROVENANCE.md` restrictions; document approved replacements/rights and D66 PRIV evidence. Review `README.md` current-gate wording before external use.                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| **Deferred**                      | R2 persistence/RLS and enterprise permissions in workshop Steps 9–10; R3 live connectors; R4 commercial operations.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+
+## 8. Proposed Step 5A increments
+
+Each increment needs the owner’s authorization for its scope and acceptance of its exit evidence before advancing, consistent with [DEFINITION_OF_DONE.md]\(D:/Experiments/06/WorkRadar – AI-Powered Work Prioritization Dashboard/docs/07-engineering/DEFINITION_OF_DONE.md). Tests listed are **planned**.
+
+| Increment                                      | Entry → scope/dependencies → required exit evidence                                                                                                                                                     |
+| ---------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **5A.1 Architecture/scaffolding**              | Explicit Step 5A.1 approval and isolation ADR → Next.js strict TS modular monolith, ports/adapters, no DB → type/build and dependency-direction checks; owner gate                                      |
+| **5A.2 Tokens/components**                     | 5A.1 accepted, frozen V4.1 and asset decision → shared tokens and accessible primitives → visual/token, keyboard, no-CDN checks; owner gate                                                             |
+| **5A.3 Dataset/adapters**                      | Canonical correction and source contract approved → six synthetic work items and seven fixture adapters → IDs, versions, normalization, dedupe and cross-screen assertions; owner gate                  |
+| **5A.4 Priority/blockers**                     | Factor calibration approved → pure deterministic score/range/override and dependency rules → thresholds, unknowns, ties, expiry and DEMO-402 tests; owner gate                                          |
+| **5A.5 Dashboard/feed**                        | 5A.3/4 accepted → four questions, derived counts, stable feed → data, filter, scope and freshness tests; owner gate                                                                                     |
+| **5A.6 Search/details**                        | Source/actor policy approved → scoped search, record detail and evidence → exact-ID, denied-ID and link tests; owner gate                                                                               |
+| **5A.7 Actions/Undo**                          | Isolation and action authority approved → Assign, local Done, personal Snooze, targeted Undo → two-actor, stale-action, expiry, no-writeback tests; owner gate                                          |
+| **5A.8 AI contracts/harness/fallback**         | Approved prompt/context/cutoff contracts; **runtime AI disabled** → schemas, fake provider, evaluation harness and rule fallback → schema, entailment, cutoff, outage and no-mutation tests; owner gate |
+| **5A.9 Genuine runtime AI**                    | **D62–D63 approvals and numeric budget** → selected provider adapter and genuine briefing → benchmark-linked, security, grounding, latency, cost and fallback evidence; owner gate                      |
+| **5A.10 Responsive/accessibility/integration** | Working R1 candidate → eight target widths, keyboard, focus, screen reader, zoom, motion and integrated journeys → dated results; owner gate before Step 5B                                             |
+
+## 9. Final readiness matrix
+
+| Stage                       | Verdict                   | Reason                                                                          |
+| --------------------------- | ------------------------- | ------------------------------------------------------------------------------- |
+| Step 4 design handoff       | **READY WITH CONDITIONS** | Visual package is present; data and rights conditions remain.                   |
+| Step 5A.1 scaffolding       | **READY WITH CONDITIONS** | Separate owner authorization and approved isolation ADR required first.         |
+| Data-driven features        | **BLOCKED**               | Canonical dataset, scoring and source contracts unresolved.                     |
+| Management actions          | **BLOCKED**               | Actor policy and shared-state contract unresolved.                              |
+| Runtime AI                  | **BLOCKED**               | D62–D63, provider and numeric budget open.                                      |
+| Step 5B acceptance          | **BLOCKED**               | No running R1 app or executed tests.                                            |
+| GitHub publication          | **BLOCKED**               | Step 6 approval, rights and D66 review pending.                                 |
+| Vercel deployment           | **BLOCKED**               | Step 7 approval, privacy/isolation/deployed checks pending.                     |
+| Final assignment submission | **BLOCKED**               | Working MVP, genuine AI, PDFs, UX format, demo and acceptance evidence pending. |
+
+## 10. Exact decisions requiring owner approval
+
+1. **R1 isolation ADR:** approve option A and its actor, storage, reset, multi-tab and server-context rules, or choose another option with its added dependency.
+2. **Canonical dataset disposition:** DEMO-402 override/no numeric score, DEMO-391 score, 09:00 snapshot cutoff, count predicates, source versions and portrait mapping.
+3. **Priority calibration:** factor bands, thresholds, missing evidence, override evidence/expiry and tie behavior.
+4. **Source and action authority:** R1 demo actor scope, source evidence access, Assign eligibility, local Done, personal Snooze and Undo.
+5. **Runtime AI gate:** independent 180-case approval, held-out control, benchmark/provider choice and numeric budget.
+6. **Publication gate:** asset rights or replacements, D66 privacy evidence, and the mentor’s UX submission format.
+7. **Step 5A.1 authorization:** separate, explicit approval after the required pre-build ADR.
+
+## 11. Final Step 4G.2E verdict
+
+**READY WITH CONDITIONS FOR STEP 5A.1 AUTHORIZATION.** The proposed ADR is reviewable but **not approved by this report**. No Step 5 work begins until the owner authorizes it and the pre-build isolation decision is recorded. Findings remain open at their assigned gates.
+
+## 12. File and call confirmation
+
+**PASS.** No files were modified. No application code, dependencies, Git changes, database work, deployment, external AI calls or evaluation execution occurred.

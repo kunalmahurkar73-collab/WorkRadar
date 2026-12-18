@@ -1,0 +1,11 @@
+# Product strategy
+## Vision and market
+A decision workspace for distributed services organizations, initially ERP/API/EDI teams with matrix reporting. Buyer hypothesis: services leadership; champions: engineering and regional managers; users: contributors and initiative coordinators. Adoption barriers: duplicate entry, source permissions, stale data, security approval, incumbent tools and AI trust. Validate via five representative user interviews and task-based usability tests before commercial claims. No TAM or revenue estimate without evidence.
+## Personas and jobs
+Director: intervene on portfolio risks and commercial readiness. Regional manager: coordinate shared commitments. Engineering manager: resolve technical blockers. Consultant: reconcile personal priorities and update work. Architect: qualify discovery and handoff. Coordinator: delegate and aggregate internal initiatives. Specialist: maintain assigned status and dependencies. Roles are scoped relationships, not job titles or age.
+## Journey
+Current: open multiple tools, reconcile status, ask colleagues, prepare reports. Future: sign in, see scoped briefing, inspect evidence, act, update work, generate weekly report. Contributor creates work, sets stage/owner/due date/effort, records blocker and update; manager reviews authorized portfolio. No employee surveillance or inferred performance rating.
+## Scope
+P0 assignment: dashboard, AI summary, feed, search, details, assign/done/snooze, empty/error, manual work entry, role-scoped demo, synthetic data. Final MVP adds persistence, weekly reporting, configured workflows, health, availability and audit. P1 email delivery, configuration UI, report export, discovery pipeline. P2 live connectors, full workflow builder, agents, forecasting, commercial SaaS. No ERP, PO, payroll or timesheet replacement.
+## Metrics
+Measure five representative users against equivalent manual multi-tool scenarios; record median time and task success, not claimed savings. Daily review <=60s; blocker identification <=30s; weekly reporting reduction >=60%; core action success >=95% across at least 20 attempts; North Star: due high-priority items reviewed and appropriately addressed before deadline / eligible due high-priority items. Track active users, report usage, feedback and abandonment; exclude demo resets. Targets provisional.

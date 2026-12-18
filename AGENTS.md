@@ -1,0 +1,21 @@
+# WorkRadar — Project Context
+- I am Kunal Mahurkar, an enterprise technology professional with 9 years of experience in PLM, ERP and integrations, developing my Technical Product Management capabilities.
+- WorkRadar is an AI-powered work prioritization dashboard that helps managers understand daily priorities, activities, urgent issues and team blockers.
+- This project is a product management assignment following the original Vercel Vibe Coding workshop.
+- ChatGPT handles product planning, requirements, documentation and reviews; Google Stitch handles UI/UX design; Codex handles engineering execution.
+- GitHub, Vercel and Supabase are the approved project platforms.
+- Treat the Requirements folder as the authoritative source for assignment requirements.
+- Follow approved requirements and designs, work incrementally, test changes and wait for approval before proceeding to the next workshop step.
+- Read docs/06-delivery/PRD_ACCEPTANCE_RECORD.md and docs/01-product/PRODUCT_DECISIONS.md; approved D56–D76 supersede conflicting older planning text.
+- Enforce docs/05-quality/CONFIDENTIALITY_REQUIREMENTS.md: fictional identities and synthetic data only; no confidential workplace information or secrets in artifacts, AI inputs or public releases.
+- Implement R1 only when authorized; validate AI dataset, benchmark provider and approve budget before runtime AI; stop at each approval gate.
+- Read STATUS.md and docs/07-engineering/ENGINEERING_RULES.md; follow the relevant engineering standards before each authorized task.
+- Step 3 is documentation only; Step 4 design only; Step 5 build requires separate approval and applicable pre-build gates.
+- Use strict TypeScript, modular monolith ports/adapters, synthetic fixtures and server-side security; no premature R2–R4 work.
+- Keep source ownership, personal snooze and local Done semantics; AI advisory only, deterministic scoring.
+- Map changes to existing FR/NFR/AIR and decision IDs; record actual test evidence and unresolved gates.
+- Preserve original workshop and requirements; no secrets, real identities, unauthorized Git changes, push or deploy.
+- Update STATUS.md at authorized checkpoints; stop and request approval for the next stage.
+- Frozen visual authority: design/DESIGN.md and SCR-01–14; read docs/08-design/CODEX_DESIGN_HANDOFF.md and DESIGN_ENGINEERING_BACKLOG.md.
+- Preserve Stitch originals as references only; asset rights and D66 publication gates apply to the entire design archive.
+- Read ADR-001-R1-DEMO-ISOLATION.md under docs/03-architecture and STEP4H_GATE_REGISTER.md under docs/06-delivery; D67–D76 approved, no coding until separate 5A.1 authorization.

@@ -1,0 +1,11 @@
+# Confidentiality requirements — D66
+Approved 16 December 2026. Mandatory for all releases and workshop stages.
+
+- Use invented organizations, customers, employees, roles, emails (example.invalid), identifiers, financial values and work records. Generalize reporting relationships; do not reproduce identifiable workplace structures. Public technology names may be used as technology references only. The author's name may appear in assignment attribution, not demo identities.
+- Never send confidential employer or customer information to an AI provider, design tool, repository, deployment, logs or analytics. Treat imported text as untrusted data. Do not use actual enterprise credentials or live integrations in R1/R2.
+- Keep original workshop materials and private reference files local unless redistribution is explicitly authorized. Use an explicit Git inclusion review, not blanket staging. Keep backups, secrets, local configuration and private evaluation material outside public release content. Held-out cases must not enter runtime prompts or public repositories.
+- Before Stitch export, inspect text and screenshots. Before Git push, inspect staged files, history, hidden files, metadata, PDFs, screenshots, logs, fixtures and configuration. Before Vercel deployment, inspect deployed assets, API responses, environment variables and session isolation. Use a local private denylist of known identifiers; never commit the denylist itself. Review context manually for indirect identification. Record only redacted evidence.
+- Any suspected exposure blocks publication; remove sensitive content, assess history and rotate exposed credentials as applicable. Obtain explicit approval before live data access or commercial use.
+
+## Acceptance checks (planned)
+PRIV-01: scan text and structured fixtures; zero known real identities. PRIV-02: inspect rendered images/PDFs and metadata; zero confidential identifiers. PRIV-03: staged files and history review; zero secrets/private references. PRIV-04: independent demo sessions cannot access each other's changes. PRIV-05: inspect AI payload and logs; only authorized synthetic context. PRIV-06: verify deployed bundle and API responses; no secrets or private data. No checks are claimed executed on the local workspace.

@@ -1,0 +1,828 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Concept A — Pop Intelligence | WorkRadar V4</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'lime-pop': '#ACF847',
+        'on-lime-pop': '#1A2E00',
+        'coral-pop': '#FF6B81',
+        'on-coral-pop': '#3D000D',
+        'sky-pop': '#7DD3FC',
+        'on-sky-pop': '#082F49',
+        'solar-pop': '#FDE047',
+        'on-solar-pop': '#422006',
+        'bubblegum-pop': '#F472B6',
+        'on-bubblegum-pop': '#500724',
+        'light-primary': '#5300B7',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EBDDFF',
+        'light-on-primary-container': '#250059',
+        'light-secondary': '#A93349',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDADC',
+        'light-on-secondary-container': '#400010',
+        'light-tertiary': '#2B4800',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#D3FF99',
+        'light-on-tertiary-container': '#102000',
+        'light-focus': '#5300B7',
+        'light-critical': '#BA1A1A',
+        'light-on-critical': '#FFFFFF',
+        'light-critical-container': '#FFDAD6',
+        'light-on-critical-container': '#410002',
+        'light-high': '#A93349',
+        'light-on-high': '#FFFFFF',
+        'light-high-container': '#FFDADC',
+        'light-on-high-container': '#400010',
+        'light-medium': '#713F12',
+        'light-on-medium': '#FFFFFF',
+        'light-medium-container': '#FEF08A',
+        'light-on-medium-container': '#422006',
+        'light-low': '#0369A1',
+        'light-on-low': '#FFFFFF',
+        'light-low-container': '#E0F2FE',
+        'light-on-low-container': '#082F49',
+        'light-blocked': '#9F1239',
+        'light-on-blocked': '#FFFFFF',
+        'light-blocked-container': '#FFE4E6',
+        'light-on-blocked-container': '#4C0519',
+        'light-success': '#2B4800',
+        'light-on-success': '#FFFFFF',
+        'light-success-container': '#D3FF99',
+        'light-on-success-container': '#102000',
+        'light-warning': '#854D0E',
+        'light-on-warning': '#FFFFFF',
+        'light-warning-container': '#FEF9C3',
+        'light-on-warning-container': '#422006',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBF9',
+        'light-surface-container-high': '#EDE5F3',
+        'light-on-surface': '#1D1A24',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#777082',
+        'light-outline-variant': '#CCC3D7',
+        'dark-primary': '#D3BBFF',
+        'dark-on-primary': '#250059',
+        'dark-primary-container': '#5B00C5',
+        'dark-on-primary-container': '#EBDDFF',
+        'dark-secondary': '#FFB2B9',
+        'dark-on-secondary': '#400010',
+        'dark-secondary-container': '#891933',
+        'dark-on-secondary-container': '#FFDADC',
+        'dark-tertiary': '#ACF847',
+        'dark-on-tertiary': '#102000',
+        'dark-tertiary-container': '#304F00',
+        'dark-on-tertiary-container': '#D3FF99',
+        'dark-focus': '#ACF847',
+        'dark-critical': '#FFB4AB',
+        'dark-on-critical': '#410002',
+        'dark-critical-container': '#93000A',
+        'dark-on-critical-container': '#FFDAD6',
+        'dark-high': '#FFB2B9',
+        'dark-on-high': '#400010',
+        'dark-high-container': '#891933',
+        'dark-on-high-container': '#FFDADC',
+        'dark-medium': '#FDE047',
+        'dark-on-medium': '#422006',
+        'dark-medium-container': '#713F12',
+        'dark-on-medium-container': '#FEF08A',
+        'dark-low': '#7DD3FC',
+        'dark-on-low': '#082F49',
+        'dark-low-container': '#075985',
+        'dark-on-low-container': '#E0F2FE',
+        'dark-blocked': '#FDA4AF',
+        'dark-on-blocked': '#4C0519',
+        'dark-blocked-container': '#881337',
+        'dark-on-blocked-container': '#FFE4E6',
+        'dark-success': '#ACF847',
+        'dark-on-success': '#102000',
+        'dark-success-container': '#304F00',
+        'dark-on-success-container': '#D3FF99',
+        'dark-warning': '#FDE047',
+        'dark-on-warning': '#422006',
+        'dark-warning-container': '#713F12',
+        'dark-on-warning-container': '#FEF9C3',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#410002',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8E0EE',
+        'dark-surface': '#15121B',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-on-surface': '#E8E0EE',
+        'dark-on-surface-variant': '#CCC3D7',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '16px',
+        'md': '20px',
+        'lg': '24px',
+        'xl': '32px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '24px',
+        'section': '32px',
+      },
+      fontFamily: {
+        'display': ['"Sora"', 'sans-serif'],
+        'headline': ['"Sora"', 'sans-serif'],
+        'body': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'label': ['"Plus Jakarta Sans"', 'sans-serif'],
+        'mono': ['"Geist Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-xl': ['56px', { lineHeight: '60px', letterSpacing: '-1.5px', fontWeight: '800' }],
+        'display-xl-mobile': ['32px', { lineHeight: '38px', letterSpacing: '-0.75px', fontWeight: '800' }],
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-lg-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.4px', fontWeight: '700' }],
+        'headline-md': ['18px', { lineHeight: '24px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '500' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.3px', fontWeight: '700' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'spring-pop': '320ms',
+        'card-hover': '180ms',
+        'drawer-slide': '280ms',
+        'entrance-stagger': '450ms',
+      },
+      transitionDelay: {
+        'spring-pop': '0ms',
+        'card-hover': '0ms',
+        'drawer-slide': '0ms',
+        'entrance-stagger': '0ms',
+      },
+      transitionTimingFunction: {
+        'spring-pop': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'card-hover': 'cubic-bezier(0.2, 0, 0, 1)',
+        'drawer-slide': 'cubic-bezier(0.16, 1, 0.3, 1)',
+        'entrance-stagger': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700;800&amp;family=Plus+Jakarta+Sans:wght@500;600;700&amp;family=Geist+Mono:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    @keyframes radarPulse {
+      0%, 100% { transform: scale(0.92); opacity: 0.75; }
+      50% { transform: scale(1.12); opacity: 0.25; }
+    }
+    @keyframes radarSpin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+    @keyframes popEnter {
+      0% { opacity: 0; transform: translateY(14px) scale(0.98); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes particleBurst {
+      0% { transform: translate(0, 0) scale(1); opacity: 1; }
+      100% { transform: translate(var(--tx), var(--ty)) scale(0); opacity: 0; }
+    }
+    .animate-radar-pulse { animation: radarPulse 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite; transform-box: fill-box; transform-origin: center; }
+    .animate-radar-spin { animation: radarSpin 9s linear infinite; transform-box: fill-box; transform-origin: center; }
+    .bento-enter { animation: popEnter 0.45s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .particle { animation: particleBurst 0.65s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+    @media (prefers-reduced-motion: reduce) {
+      .animate-radar-pulse, .animate-radar-spin, .bento-enter, .particle { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body class="min-h-[1024px] bg-light-surface text-light-on-surface dark:bg-dark-surface dark:text-dark-on-surface font-body transition-colors duration-card-hover" data-stitch-vh="min-h-[1024px]===min-h-screen">
+  <div class="min-h-[1024px] max-w-[1440px] mx-auto px-gutter-md lg:px-gutter-xl py-gutter-lg flex flex-col gap-gutter-lg" data-stitch-vh="min-h-[1024px]===min-h-screen">
+
+    <!-- Top Floating Pill Navbar -->
+    <header class="sticky top-4 z-30 flex flex-wrap items-center justify-between gap-gutter-md px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-sm">
+      <div class="flex items-center gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm">
+          <div class="w-9 h-9 rounded-full bg-light-primary dark:bg-dark-primary flex items-center justify-center text-light-on-primary dark:text-dark-on-primary">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">radar</span>
+          </div>
+          <span class="font-headline text-headline-md tracking-tight" data-design-text-token="headline-md">WorkRadar</span>
+        </div>
+        <span class="hidden sm:inline-flex items-center px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm" data-design-text-token="mono-sm">
+          DEMO DATA · ADVISORY AI
+        </span>
+      </div>
+
+      <!-- Navigation: Dashboard & Priority Feed -->
+      <nav aria-label="Primary" class="flex items-center gap-gutter-xs p-1 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high">
+        <button type="button" data-nav-tab="dashboard" class="px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-lg transition-transform duration-spring-pop ease-spring-pop">
+          <span data-design-text-token="label-lg">Dashboard</span>
+        </button>
+        <button type="button" data-nav-tab="feed" class="px-4 py-1.5 rounded-full text-light-on-surface-variant dark:text-dark-on-surface-variant hover:text-light-on-surface dark:hover:text-dark-on-surface font-label text-label-lg transition-colors">
+          <span data-design-text-token="label-lg">Priority Feed</span>
+        </button>
+      </nav>
+
+      <!-- Global Actions -->
+      <div class="flex items-center gap-gutter-sm">
+        <button type="button" id="open-search-btn" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high border border-light-outline-variant dark:border-dark-outline-variant text-light-on-surface-variant dark:text-dark-on-surface-variant hover:scale-105 transition-transform duration-spring-pop ease-spring-pop">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+          <span class="hidden md:inline font-body text-body-md" data-design-text-token="body-md">Search signals...</span>
+          <kbd class="hidden md:inline px-1.5 py-0.5 rounded-sm bg-light-surface-container-lowest dark:bg-dark-surface font-mono text-mono-sm">⌘K</kbd>
+        </button>
+        <button type="button" id="skeleton-toggle-btn" title="Preview skeleton loading" aria-label="Preview skeleton loading" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:scale-105 transition-transform duration-spring-pop ease-spring-pop">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">hourglass_top</span>
+        </button>
+        <button type="button" id="theme-toggle-btn" aria-label="Toggle light and dark theme" class="w-10 h-10 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center border border-light-outline-variant dark:border-dark-outline-variant hover:scale-105 transition-transform duration-spring-pop ease-spring-pop">
+          <span class="material-symbols-outlined text-[20px]" id="theme-icon" aria-hidden="true">dark_mode</span>
+        </button>
+        <button type="button" id="open-specs-btn" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-lg hover:scale-105 transition-transform duration-spring-pop ease-spring-pop">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">auto_awesome</span>
+          <span data-design-text-token="label-lg">Specs</span>
+        </button>
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrBVJQDmBFI4LP6yFB95fj_E4jReavaWgDv1UJIFyp_fGQakLdemOMA2-cvzkM-NOlnt4tIZayNNr3J0jS5c270LWI8X25qeIyyxIPOUqJhgwp_q2G3Nw5TjeRDSvJOx3jseUrIZeQWRCdm1RBuGV4zUFcHlKtks56tvFJwcQVnkF2VQO8MRwKQSge_NRi7K7bTuZXfa615qKzP52vPuhTChfv2S_wvlMgHZeLZhSJ5elsALUSI" alt="Jordan Taylor profile" class="w-10 h-10 rounded-full object-cover border-2 border-light-primary dark:border-dark-primary">
+      </div>
+    </header>
+
+    <!-- Main Dashboard View -->
+    <main id="view-dashboard" class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg items-start">
+
+      <!-- Left 8 Columns: Greeting + Radar Briefing + Priority Overview + Priority Workspace -->
+      <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+        <!-- Hero Greeting & Radar AI Companion Bento -->
+        <section class="bento-enter p-gutter-xl rounded-xl bg-light-primary text-light-on-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container relative overflow-hidden">
+          <div class="grid grid-cols-1 md:grid-cols-12 gap-gutter-lg items-center">
+            <div class="md:col-span-8 flex flex-col gap-gutter-md">
+              <div class="flex flex-wrap items-center gap-gutter-sm">
+                <span class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm" data-design-text-token="label-sm">MORNING BRIEFING · DEC 16</span>
+                <span class="px-3 py-1 rounded-full bg-light-on-primary/15 font-mono text-mono-sm" data-design-text-token="mono-sm">Synced 2m ago · Deterministic</span>
+              </div>
+              <h1 class="font-display text-display-lg-mobile md:text-display-lg text-balance" data-design-text-token="display-lg">
+                Good morning, Jordan. Four signals need your focus today.
+              </h1>
+              <p id="radar-briefing-copy" class="font-body text-body-lg opacity-95 max-w-prose text-pretty" data-design-text-token="body-lg">
+                Checkout API latency spiked in staging while two teammates are waiting on schema sign-off. Clearing those two blockers unlocks 68% of today&#39;s sprint.
+              </p>
+              <div class="flex flex-wrap items-center gap-gutter-sm pt-1">
+                <span class="font-label text-label-sm opacity-85" data-design-text-token="label-sm">Radar State:</span>
+                <button type="button" data-radar-state="Scanning" class="radar-state-btn px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm transition-transform duration-spring-pop hover:scale-105">Scanning</button>
+                <button type="button" data-radar-state="Focused" class="radar-state-btn px-3 py-1 rounded-full bg-light-on-primary/15 font-label text-label-sm transition-transform duration-spring-pop hover:scale-105">Focused</button>
+                <button type="button" data-radar-state="Alert" class="radar-state-btn px-3 py-1 rounded-full bg-light-on-primary/15 font-label text-label-sm transition-transform duration-spring-pop hover:scale-105">Alert</button>
+                <button type="button" data-radar-state="Calm" class="radar-state-btn px-3 py-1 rounded-full bg-light-on-primary/15 font-label text-label-sm transition-transform duration-spring-pop hover:scale-105">Calm</button>
+              </div>
+              <p class="font-mono text-mono-sm opacity-80" data-design-text-token="mono-sm">
+                Advisory only · Scores illustrative until calibration is approved · Confidence: Medium-High (4 linked signals)
+              </p>
+            </div>
+
+            <!-- Animated Radar AI Companion -->
+            <div class="md:col-span-4 flex flex-col items-center justify-center gap-gutter-sm">
+              <div class="relative w-44 h-44 flex items-center justify-center" aria-label="Radar AI companion">
+                <svg viewBox="0 0 200 200" class="w-full h-full">
+                  <circle cx="100" cy="100" r="88" fill="none" stroke="#ACF847" stroke-width="2" stroke-dasharray="8 8" class="animate-radar-spin" style="transform-box: fill-box; transform-origin: center;"></circle>
+                  <circle cx="100" cy="100" r="68" fill="none" stroke="#FF6B81" stroke-width="2.5" opacity="0.6" class="animate-radar-pulse" style="transform-box: fill-box; transform-origin: center;"></circle>
+                  <circle cx="100" cy="100" r="46" fill="#ACF847" id="radar-core-circle" class="transition-colors duration-300"></circle>
+                  <circle cx="88" cy="95" r="5" fill="#1A2E00"></circle>
+                  <circle cx="112" cy="95" r="5" fill="#1A2E00"></circle>
+                  <path id="radar-mouth" d="M 88 110 Q 100 120 112 110" fill="none" stroke="#1A2E00" stroke-width="4" stroke-linecap="round"></path>
+                </svg>
+              </div>
+              <span id="radar-status-pill" class="px-3 py-1 rounded-full bg-light-surface-container-lowest text-light-on-surface font-mono text-mono-sm" data-design-text-token="mono-sm">
+                Radar · Scanning Signals
+              </span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Colorful Priority Overview (3 Bento Tiles) -->
+        <section aria-label="Priority Overview" class="grid grid-cols-1 sm:grid-cols-3 gap-gutter-md">
+          <div class="bento-enter p-gutter-lg rounded-lg bg-lime-pop text-on-lime-pop flex flex-col justify-between gap-gutter-sm transition-transform duration-spring-pop ease-spring-pop hover:-translate-y-1">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Focus Today</span>
+            <div class="font-display text-display-xl-mobile md:text-display-xl tabular-nums" data-design-text-token="display-xl" id="stat-focus">04</div>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Ranked by deterministic impact</span>
+          </div>
+
+          <div class="bento-enter p-gutter-lg rounded-lg bg-coral-pop text-on-coral-pop flex flex-col justify-between gap-gutter-sm transition-transform duration-spring-pop ease-spring-pop hover:-translate-y-1">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Immediate Attention</span>
+            <div class="font-display text-display-xl-mobile md:text-display-xl tabular-nums" data-design-text-token="display-xl" id="stat-urgent">02</div>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Escalated in last 90 mins</span>
+          </div>
+
+          <div class="bento-enter p-gutter-lg rounded-lg bg-sky-pop text-on-sky-pop flex flex-col justify-between gap-gutter-sm transition-transform duration-spring-pop ease-spring-pop hover:-translate-y-1">
+            <span class="font-label text-label-sm uppercase" data-design-text-token="label-sm">Blocked Teammates</span>
+            <div class="font-display text-display-xl-mobile md:text-display-xl tabular-nums" data-design-text-token="display-xl" id="stat-blocked">02</div>
+            <span class="font-body text-body-md" data-design-text-token="body-md">Waiting on reviews &amp; keys</span>
+          </div>
+        </section>
+
+        <!-- Ranked Priority Workspace -->
+        <section class="p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+            <div>
+              <h2 class="font-headline text-headline-lg" data-design-text-token="headline-lg">What should I focus on today?</h2>
+              <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">R1 assignment scope · Mark Done updates local state only · Snooze is personal</p>
+            </div>
+            <div class="flex items-center gap-gutter-xs">
+              <button type="button" data-filter="all" class="filter-chip px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm">All (4)</button>
+              <button type="button" data-filter="urgent" class="filter-chip px-3 py-1.5 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">Immediate (2)</button>
+            </div>
+          </div>
+
+          <!-- Skeleton Loader (Hidden by default) -->
+          <div id="priority-skeleton" hidden class="flex flex-col gap-gutter-md">
+            <div class="h-28 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+            <div class="h-28 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high animate-pulse"></div>
+          </div>
+
+          <!-- Priority Cards List -->
+          <div id="priority-list" class="flex flex-col gap-gutter-md">
+            <!-- Item 1 -->
+            <article data-priority-id="p1" data-category="urgent" class="priority-card p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md transition-all duration-spring-pop ease-spring-pop relative">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="px-3 py-1.5 rounded-full bg-coral-pop text-on-coral-pop font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">94</span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Immediate Attention</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WR-402 · 18m ago</span>
+                    </div>
+                    <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Checkout API p95 latency crossed 480ms in staging</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Payment webhook retry loop triggered after v2.14 deploy. Blocks release train.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbmlH8XwZDDGZsWj-MlEY_YJjGaESbUwgHncHP6z0AHN-YBBa-Wc5L8DojK0Bn8Yn0Z32RhG41c4_L7krrjsBK6vN693sb20Zw8bfhSa9uHcY_Je3Uak8m7JHNR0hjaVMMeCJ13y48ZmUjCReXKFeoRshpUAO8HUAwNSHbYFYUHX8uBbZK_1sTke-xA8BCe-qztx8lWuJFNVbsoFMoMKbiA12aBslSzd4665sXtwBWZiIIOsQK" alt="Kenji Sato" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+                  <span class="font-label text-label-sm" data-owner-label>Kenji Sato</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <button type="button" data-evidence-id="p1" class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                  <span>Inspect 3 Evidence Signals</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-action="assign" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Assign Owner</button>
+                  <button type="button" data-action="snooze" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Snooze for Me</button>
+                  <button type="button" data-action="done" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span>Mark Done</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 2 -->
+            <article data-priority-id="p2" data-category="urgent" class="priority-card p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md transition-all duration-spring-pop ease-spring-pop relative">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="px-3 py-1.5 rounded-full bg-solar-pop text-on-solar-pop font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">89</span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container font-label text-label-sm">Unblocks 2 People</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WR-398 · 42m ago</span>
+                    </div>
+                    <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Approve OAuth token rotation PR #814</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Security review passed. Waiting on manager sign-off so mobile QA can resume.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus Chen" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+                  <span class="font-label text-label-sm" data-owner-label>Marcus Chen</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <button type="button" data-evidence-id="p2" class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                  <span>Inspect 2 Evidence Signals</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-action="assign" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Assign Owner</button>
+                  <button type="button" data-action="snooze" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Snooze for Me</button>
+                  <button type="button" data-action="done" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span>Mark Done</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 3 -->
+            <article data-priority-id="p3" data-category="normal" class="priority-card p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md transition-all duration-spring-pop ease-spring-pop relative">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="px-3 py-1.5 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">78</span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Design Review</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WR-391 · 2h ago</span>
+                    </div>
+                    <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Finalize Q1 onboarding copy &amp; illustration pack</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Sara uploaded 6 updated Figma frames; needs final sign-off before localization.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQQJyWgvPOuwt9XObvcQ1ZUB5Aj2pqcfbBXZJUfPvaPKsEZuVDmv0fH4nuJTRxTEQ2cDuY3nU2F8hZk8TcFJ9J-WwZYbBOjYmjGI14ORgVzhzJcijqvnJEvPNIDHETDuqJnqfQCsXj7MyGhCz0rclWzWFedQNcMCDreTIiVt30bvgtEFCNqgnY9gh-9yr4yY8m8rJX3V5DYLLx5rErUFXTOWwgdn1ZB-UItkDdPVK_eD_YuA" alt="Sara Al-Mansoor" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+                  <span class="font-label text-label-sm" data-owner-label>Sara Al-Mansoor</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <button type="button" data-evidence-id="p3" class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                  <span>Inspect 2 Evidence Signals</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-action="assign" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Assign Owner</button>
+                  <button type="button" data-action="snooze" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Snooze for Me</button>
+                  <button type="button" data-action="done" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span>Mark Done</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+            <!-- Item 4 -->
+            <article data-priority-id="p4" data-category="normal" class="priority-card p-gutter-lg rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md transition-all duration-spring-pop ease-spring-pop relative">
+              <div class="flex flex-wrap items-start justify-between gap-gutter-md">
+                <div class="flex items-start gap-gutter-md">
+                  <span class="px-3 py-1.5 rounded-full bg-bubblegum-pop text-on-bubblegum-pop font-mono text-mono-md tabular-nums" data-design-text-token="mono-md">71</span>
+                  <div class="flex flex-col gap-1">
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container font-label text-label-sm">Customer Signal</span>
+                      <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">WR-385 · 3h ago</span>
+                    </div>
+                    <h3 class="font-headline text-headline-md" data-design-text-token="headline-md">Synthesize 12 beta user notes on export flow</h3>
+                    <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant" data-design-text-token="body-md">Elena tagged 3 recurring friction points in CSV export discovery.</p>
+                  </div>
+                </div>
+                <div class="flex items-center gap-2">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgsTVEd1-iehhkz2uihtbv8Xm6zNP-0nZE4peOTBRKx8qGIRQmhOfI6H2uF5jJ2cUg6EOOQWV9EstE5ComdArD2vggTcYiDBUWcCjId6ipzAsfWmlFIF38fyDG4zVOgIvngYaiKQhZZp77FTWqYXsTvMZ7U_8cvo5qdGcsJeanTTiE3CSj6cOVc8odBX94qMPQUwk5RRagdM-1Zbd05B7T7gSa6jHPdzje1xq_GIQr2bnGaIg" alt="Elena Rostova" class="w-9 h-9 rounded-full object-cover border border-light-outline-variant">
+                  <span class="font-label text-label-sm" data-owner-label>Elena Rostova</span>
+                </div>
+              </div>
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm pt-2 border-t border-light-outline-variant/60 dark:border-dark-outline-variant/60">
+                <button type="button" data-evidence-id="p4" class="inline-flex items-center gap-1.5 font-label text-label-sm text-light-primary dark:text-dark-primary hover:underline">
+                  <span class="material-symbols-outlined text-[18px]" aria-hidden="true">fact_check</span>
+                  <span>Inspect 2 Evidence Signals</span>
+                </button>
+                <div class="flex flex-wrap items-center gap-gutter-sm">
+                  <button type="button" data-action="assign" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Assign Owner</button>
+                  <button type="button" data-action="snooze" class="px-3.5 py-1.5 rounded-full bg-light-surface-container-lowest dark:bg-dark-surface border border-light-outline-variant dark:border-dark-outline-variant font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">Snooze for Me</button>
+                  <button type="button" data-action="done" class="inline-flex items-center gap-1.5 px-4 py-1.5 rounded-full bg-light-primary text-light-on-primary dark:bg-dark-primary dark:text-dark-on-primary font-label text-label-sm hover:scale-105 transition-transform duration-spring-pop">
+                    <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+                    <span>Mark Done</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+          </div>
+        </section>
+      </div>
+
+      <!-- Right 4 Columns: Human Blockers + Team Pulse + Meaningful Activity -->
+      <aside class="lg:col-span-4 flex flex-col gap-gutter-lg">
+
+        <!-- Who is blocked, and why? -->
+        <section class="bento-enter p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Who is blocked, and why?</h2>
+            <span class="px-2.5 py-0.5 rounded-full bg-coral-pop text-on-coral-pop font-label text-label-sm">2 Active</span>
+          </div>
+
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="p-gutter-md rounded-lg bg-light-secondary-container/60 dark:bg-dark-secondary-container/40 flex items-start gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBcf0D_twKWdbEWUoN3jJzR8S0CtqihO_ozVAX5U0oTZaZNEZgLsi7-QPlwRvlu6a-4dOG7i3G7pxqHkt7Na_SVQi88wSXWgIOmWcHjoNtoueFh4tBoapTVuNdy9-vJc7GuHoFeruB4IhlLM3UBZrysa3ZzPyBbVQE3rxY-dprShYvnw-pPh57bU6os_Huhm0x8bJH8-yx-BWYfMuSH48Ij8xUNByzrAdSqpcjnQVKRnBLBvCGf" alt="Marcus Chen" class="w-14 h-14 rounded-md object-cover shrink-0 border-2 border-coral-pop">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline text-headline-md" data-design-text-token="headline-md">Marcus Chen</span>
+                  <span class="font-mono text-mono-sm opacity-75">3h</span>
+                </div>
+                <p class="font-body text-body-md" data-design-text-token="body-md">Waiting on PR #814 OAuth rotation approval to run mobile QA.</p>
+                <span class="font-label text-label-sm text-light-secondary dark:text-dark-secondary">Unblocker: Jordan Taylor</span>
+              </div>
+            </div>
+
+            <div class="p-gutter-md rounded-lg bg-light-primary-container/60 dark:bg-dark-primary-container/40 flex items-start gap-gutter-md">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrAesFfBIgursfkDFJJ4x8HprS9pvMfFrzxPoD4kFagPK6eeg6I3Wj5pqNrwHcoZJEWidUUM9grvsNpLgcui3q6XtJCtNfUbNpG6YTW2CEM20NhBgoapcxjLd9wKhPhdqYbQypv3QNQKHBvxaEgRa8MVpIs1lYoJZw1ng74m57Kzx5lZxsu5P4a2w50YkeNFF1T-XQLfWjzATFCRYVyLx07KzUxGYkD2usi9RRMMUphYcEdmzvQ2" alt="Devon Brooks" class="w-14 h-14 rounded-md object-cover shrink-0 border-2 border-light-primary">
+              <div class="flex flex-col gap-1">
+                <div class="flex items-center gap-2">
+                  <span class="font-headline text-headline-md" data-design-text-token="headline-md">Devon Brooks</span>
+                  <span class="font-mono text-mono-sm opacity-75">1h</span>
+                </div>
+                <p class="font-body text-body-md" data-design-text-token="body-md">Needs staging warehouse read key for Q4 cohort backfill.</p>
+                <span class="font-label text-label-sm text-light-primary dark:text-dark-primary">Unblocker: Kenji Sato</span>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Team Pulse & Contributor Work Status -->
+        <section class="bento-enter p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between">
+            <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">Team Pulse</h2>
+            <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Work status only</span>
+          </div>
+          <div class="grid grid-cols-3 gap-gutter-sm">
+            <div class="p-2.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high flex flex-col items-center text-center gap-1.5 hover:scale-105 transition-transform duration-spring-pop">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbmlH8XwZDDGZsWj-MlEY_YJjGaESbUwgHncHP6z0AHN-YBBa-Wc5L8DojK0Bn8Yn0Z32RhG41c4_L7krrjsBK6vN693sb20Zw8bfhSa9uHcY_Je3Uak8m7JHNR0hjaVMMeCJ13y48ZmUjCReXKFeoRshpUAO8HUAwNSHbYFYUHX8uBbZK_1sTke-xA8BCe-qztx8lWuJFNVbsoFMoMKbiA12aBslSzd4665sXtwBWZiIIOsQK" alt="Kenji Sato" class="w-12 h-12 rounded-full object-cover">
+              <span class="font-label text-label-sm">Kenji</span>
+              <span class="px-2 py-0.5 rounded-full bg-coral-pop text-on-coral-pop font-mono text-mono-sm">Triage</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high flex flex-col items-center text-center gap-1.5 hover:scale-105 transition-transform duration-spring-pop">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQQJyWgvPOuwt9XObvcQ1ZUB5Aj2pqcfbBXZJUfPvaPKsEZuVDmv0fH4nuJTRxTEQ2cDuY3nU2F8hZk8TcFJ9J-WwZYbBOjYmjGI14ORgVzhzJcijqvnJEvPNIDHETDuqJnqfQCsXj7MyGhCz0rclWzWFedQNcMCDreTIiVt30bvgtEFCNqgnY9gh-9yr4yY8m8rJX3V5DYLLx5rErUFXTOWwgdn1ZB-UItkDdPVK_eD_YuA" alt="Sara Al-Mansoor" class="w-12 h-12 rounded-full object-cover">
+              <span class="font-label text-label-sm">Sara</span>
+              <span class="px-2 py-0.5 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">In Review</span>
+            </div>
+            <div class="p-2.5 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high flex flex-col items-center text-center gap-1.5 hover:scale-105 transition-transform duration-spring-pop">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgsTVEd1-iehhkz2uihtbv8Xm6zNP-0nZE4peOTBRKx8qGIRQmhOfI6H2uF5jJ2cUg6EOOQWV9EstE5ComdArD2vggTcYiDBUWcCjId6ipzAsfWmlFIF38fyDG4zVOgIvngYaiKQhZZp77FTWqYXsTvMZ7U_8cvo5qdGcsJeanTTiE3CSj6cOVc8odBX94qMPQUwk5RRagdM-1Zbd05B7T7gSa6jHPdzje1xq_GIQr2bnGaIg" alt="Elena Rostova" class="w-12 h-12 rounded-full object-cover">
+              <span class="font-label text-label-sm">Elena</span>
+              <span class="px-2 py-0.5 rounded-full bg-sky-pop text-on-sky-pop font-mono text-mono-sm">Synthesis</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- What happened today? -->
+        <section class="bento-enter p-gutter-lg rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+          <h2 class="font-headline text-headline-md" data-design-text-token="headline-md">What happened today?</h2>
+          <div class="flex flex-col gap-gutter-sm">
+            <div class="flex items-start gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDQQJyWgvPOuwt9XObvcQ1ZUB5Aj2pqcfbBXZJUfPvaPKsEZuVDmv0fH4nuJTRxTEQ2cDuY3nU2F8hZk8TcFJ9J-WwZYbBOjYmjGI14ORgVzhzJcijqvnJEvPNIDHETDuqJnqfQCsXj7MyGhCz0rclWzWFedQNcMCDreTIiVt30bvgtEFCNqgnY9gh-9yr4yY8m8rJX3V5DYLLx5rErUFXTOWwgdn1ZB-UItkDdPVK_eD_YuA" alt="Sara" class="w-8 h-8 rounded-full object-cover mt-0.5">
+              <div>
+                <p class="font-body text-body-md" data-design-text-token="body-md"><strong>Sara</strong> shipped 6 onboarding illustrations to Figma.</p>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">09:12 AM · Design</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrBgsTVEd1-iehhkz2uihtbv8Xm6zNP-0nZE4peOTBRKx8qGIRQmhOfI6H2uF5jJ2cUg6EOOQWV9EstE5ComdArD2vggTcYiDBUWcCjId6ipzAsfWmlFIF38fyDG4zVOgIvngYaiKQhZZp77FTWqYXsTvMZ7U_8cvo5qdGcsJeanTTiE3CSj6cOVc8odBX94qMPQUwk5RRagdM-1Zbd05B7T7gSa6jHPdzje1xq_GIQr2bnGaIg" alt="Elena" class="w-8 h-8 rounded-full object-cover mt-0.5">
+              <div>
+                <p class="font-body text-body-md" data-design-text-token="body-md"><strong>Elena</strong> tagged 12 beta export feedback notes.</p>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">08:40 AM · Research</span>
+              </div>
+            </div>
+            <div class="flex items-start gap-gutter-sm">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrDbmlH8XwZDDGZsWj-MlEY_YJjGaESbUwgHncHP6z0AHN-YBBa-Wc5L8DojK0Bn8Yn0Z32RhG41c4_L7krrjsBK6vN693sb20Zw8bfhSa9uHcY_Je3Uak8m7JHNR0hjaVMMeCJ13y48ZmUjCReXKFeoRshpUAO8HUAwNSHbYFYUHX8uBbZK_1sTke-xA8BCe-qztx8lWuJFNVbsoFMoMKbiA12aBslSzd4665sXtwBWZiIIOsQK" alt="Kenji" class="w-8 h-8 rounded-full object-cover mt-0.5">
+              <div>
+                <p class="font-body text-body-md" data-design-text-token="body-md"><strong>Kenji</strong> isolated payment webhook retry spike.</p>
+                <span class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">08:05 AM · Platform</span>
+              </div>
+            </div>
+          </div>
+        </section>
+      </aside>
+    </main>
+
+    <!-- Priority Feed View (Toggled by nav) -->
+    <section id="view-feed" hidden class="p-gutter-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant flex flex-col gap-gutter-md">
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="font-headline text-headline-lg">Priority Feed — All Deterministic Signals</h2>
+          <p class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant">Full ranked stream across Platform, Security, Design, and Research.</p>
+        </div>
+        <button type="button" data-nav-tab="dashboard" class="px-4 py-2 rounded-full bg-light-primary text-light-on-primary font-label text-label-sm">Back to Dashboard</button>
+      </div>
+      <div id="feed-mirror" class="flex flex-col gap-gutter-sm"></div>
+    </section>
+
+    <!-- Evidence Contextual Drawer -->
+    <div id="evidence-drawer" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-md bg-light-surface-container-lowest dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col justify-between gap-gutter-lg overflow-y-auto">
+      <div class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between">
+          <span class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-mono text-mono-sm">TRANSPARENT AI EVIDENCE</span>
+          <button type="button" id="close-evidence-btn" aria-label="Close evidence drawer" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center">
+            <span class="material-symbols-outlined text-[20px]">close</span>
+          </button>
+        </div>
+        <h3 id="evidence-title" class="font-headline text-headline-lg">Signal Evidence</h3>
+        <p id="evidence-summary" class="font-body text-body-md text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+        <div id="evidence-links" class="flex flex-col gap-gutter-sm"></div>
+      </div>
+      <div class="p-gutter-md rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm">
+        Deterministic Priority Scoring · Advisory Only · Local R1 Demo State
+      </div>
+    </div>
+
+    <!-- Global Search Palette Modal -->
+    <div id="search-modal" hidden class="fixed inset-0 z-50 bg-light-on-surface/40 flex items-start justify-center pt-24 px-4">
+      <div class="w-full max-w-xl rounded-xl bg-light-surface-container-lowest dark:bg-dark-surface-container border border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-lg flex flex-col gap-gutter-md">
+        <div class="flex items-center gap-gutter-sm border-b border-light-outline-variant dark:border-dark-outline-variant pb-3">
+          <span class="material-symbols-outlined text-[22px]">search</span>
+          <input id="search-input" type="text" placeholder="Search priorities, teammates, or blockers..." class="w-full bg-transparent border-none focus:ring-0 font-body text-body-lg">
+          <button type="button" id="close-search-btn" class="px-2.5 py-1 rounded-sm bg-light-surface-container dark:bg-dark-surface-container-high font-mono text-mono-sm">ESC</button>
+        </div>
+        <div id="search-results" class="flex flex-col gap-2 max-h-64 overflow-y-auto"></div>
+      </div>
+    </div>
+
+    <!-- Concept Specs & Motion Drawer -->
+    <div id="specs-drawer" hidden class="fixed inset-y-0 right-0 z-50 w-full max-w-lg bg-light-surface-container-lowest dark:bg-dark-surface-container border-l border-light-outline-variant dark:border-dark-outline-variant shadow-2xl p-gutter-xl flex flex-col gap-gutter-md overflow-y-auto">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-solar-pop text-on-solar-pop font-label text-label-sm">CONCEPT A · SPECIFICATIONS</span>
+        <button type="button" id="close-specs-btn" aria-label="Close specifications" class="w-9 h-9 rounded-full bg-light-surface-container dark:bg-dark-surface-container-high flex items-center justify-center">
+          <span class="material-symbols-outlined text-[20px]">close</span>
+        </button>
+      </div>
+      <h3 class="font-headline text-headline-lg">Pop Intelligence — Design &amp; Motion</h3>
+      <div class="flex flex-col gap-gutter-sm font-body text-body-md">
+        <p><strong>Typography &amp; Color:</strong> Sora + Plus Jakarta Sans + Geist Mono. Electric Violet, Acid Lime, Hot Coral, Sky Blue, and Bubblegum Pink on soft lavender cream (light) and midnight purple (dark).</p>
+        <p><strong>AI Companion (Radar):</strong> Concentric rotating dash ring (9s linear), pulsing alert halo (2.8s), and 4 morphing expression states (Scanning, Focused, Alert, Calm).</p>
+        <p><strong>Motion Storyboard:</strong> Spring overshoot (`cubic-bezier(0.34, 1.56, 0.64, 1)`, 320ms) on bento cards &amp; buttons; particle burst on Mark Done; undo toast on Personal Snooze. All continuous motion respects `prefers-reduced-motion`.</p>
+        <p><strong>Responsive Mobile Intent:</strong> 12-col bento collapses to 1-col stack below 1024px; display type steps down via `-mobile` tokens (`56px -&gt; 32px`).</p>
+        <p><strong>Accessibility &amp; Trade-offs:</strong> WCAG AA contrast on all text pairs; keyboard `Cmd+K` search and visible focus rings. Trade-off: high-saturation bento tiles require disciplined badge density so urgent items stay unmistakable.</p>
+      </div>
+    </div>
+
+    <!-- Undo Notification Toast -->
+    <div id="undo-toast" hidden class="fixed bottom-6 right-6 z-50 px-5 py-3 rounded-full bg-light-on-surface text-light-surface dark:bg-dark-on-surface dark:text-dark-surface shadow-xl flex items-center gap-gutter-md">
+      <span id="undo-msg" class="font-body text-body-md">Action applied locally.</span>
+      <button type="button" id="undo-btn" class="px-3 py-1 rounded-full bg-lime-pop text-on-lime-pop font-label text-label-sm">Undo</button>
+    </div>
+
+  </div>
+
+  <script>
+    (function () {
+      const root = document.documentElement;
+      const themeBtn = document.getElementById('theme-toggle-btn');
+      const themeIcon = document.getElementById('theme-icon');
+      themeBtn.addEventListener('click', () => {
+        const isDark = root.classList.toggle('dark');
+        themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
+      });
+
+      // Nav switching
+      const dashView = document.getElementById('view-dashboard');
+      const feedView = document.getElementById('view-feed');
+      const feedMirror = document.getElementById('feed-mirror');
+      document.querySelectorAll('[data-nav-tab]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const tab = btn.getAttribute('data-nav-tab');
+          const isDash = tab === 'dashboard';
+          dashView.hidden = !isDash;
+          feedView.hidden = isDash;
+          if (!isDash) {
+            feedMirror.innerHTML = document.getElementById('priority-list').innerHTML;
+          }
+        });
+      });
+
+      // Radar companion states
+      const radarStates = {
+        Scanning: { copy: "Checkout API latency spiked in staging while two teammates are waiting on schema sign-off.", color: "#ACF847", mouth: "M 88 110 Q 100 120 112 110", label: "Radar · Scanning Signals" },
+        Focused: { copy: "Locked onto WR-402 & WR-398. Clearing these two unblocks 68% of today's sprint.", color: "#7DD3FC", mouth: "M 90 112 L 110 112", label: "Radar · Focused Mode" },
+        Alert: { copy: "Immediate attention: Checkout p95 > 480ms in staging. Kenji is actively triaging.", color: "#FF6B81", mouth: "M 90 116 Q 100 106 110 116", label: "Radar · Alert Signal" },
+        Calm: { copy: "All other workstreams are steady. No hidden teammate blockers detected.", color: "#FDE047", mouth: "M 86 108 Q 100 122 114 108", label: "Radar · Steady Pulse" }
+      };
+      document.querySelectorAll('.radar-state-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const st = radarStates[btn.getAttribute('data-radar-state')];
+          document.getElementById('radar-briefing-copy').textContent = st.copy;
+          document.getElementById('radar-core-circle').setAttribute('fill', st.color);
+          document.getElementById('radar-mouth').setAttribute('d', st.mouth);
+          document.getElementById('radar-status-pill').textContent = st.label;
+        });
+      });
+
+      // Filter chips
+      document.querySelectorAll('.filter-chip').forEach(chip => {
+        chip.addEventListener('click', () => {
+          const f = chip.getAttribute('data-filter');
+          document.querySelectorAll('#priority-list .priority-card').forEach(card => {
+            card.hidden = (f === 'urgent' && card.getAttribute('data-category') !== 'urgent');
+          });
+        });
+      });
+
+      // Skeleton preview
+      document.getElementById('skeleton-toggle-btn').addEventListener('click', () => {
+        const sk = document.getElementById('priority-skeleton');
+        const list = document.getElementById('priority-list');
+        sk.hidden = false;
+        list.hidden = true;
+        setTimeout(() => { sk.hidden = true; list.hidden = false; }, 1100);
+      });
+
+      // Evidence Drawer
+      const evidenceData = {
+        p1: { title: "WR-402 · Checkout API Latency", summary: "Score 94 (Deterministic): +40 release-blocking, +30 staging p95 > 480ms, +24 recent deploy correlation.", links: ["Datadog Staging Trace #8841", "PR #819 Payment Webhook Retry", "Kenji Sato triage thread"] },
+        p2: { title: "WR-398 · OAuth Token Rotation", summary: "Score 89 (Deterministic): +45 unblocks 2 teammates, +24 security review passed, +20 SLA window.", links: ["GitHub PR #814", "Marcus Chen mobile QA blocker"] },
+        p3: { title: "WR-391 · Q1 Onboarding Copy", summary: "Score 78 (Deterministic): +38 localization deadline, +40 design review ready.", links: ["Figma Frame Set v4", "Sara Al-Mansoor review note"] },
+        p4: { title: "WR-385 · Beta Export Synthesis", summary: "Score 71 (Deterministic): +35 12 user notes tagged, +36 recurring CSV friction.", links: ["Research Board #12", "Elena Rostova synthesis"] }
+      };
+      const evDrawer = document.getElementById('evidence-drawer');
+      document.querySelectorAll('[data-evidence-id]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const d = evidenceData[btn.getAttribute('data-evidence-id')];
+          document.getElementById('evidence-title').textContent = d.title;
+          document.getElementById('evidence-summary').textContent = d.summary;
+          document.getElementById('evidence-links').innerHTML = d.links.map(l => `<div class="p-3 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high font-label text-label-sm">${l}</div>`).join('');
+          evDrawer.hidden = false;
+        });
+      });
+      document.getElementById('close-evidence-btn').addEventListener('click', () => evDrawer.hidden = true);
+
+      // Specs Drawer
+      const specsDrawer = document.getElementById('specs-drawer');
+      document.getElementById('open-specs-btn').addEventListener('click', () => specsDrawer.hidden = false);
+      document.getElementById('close-specs-btn').addEventListener('click', () => specsDrawer.hidden = true);
+
+      // Search Palette
+      const searchModal = document.getElementById('search-modal');
+      const searchInput = document.getElementById('search-input');
+      const searchResults = document.getElementById('search-results');
+      const allItems = [
+        "Checkout API p95 latency crossed 480ms (Kenji Sato)",
+        "Approve OAuth token rotation PR #814 (Marcus Chen)",
+        "Finalize Q1 onboarding copy & illustration pack (Sara Al-Mansoor)",
+        "Synthesize 12 beta user notes on export flow (Elena Rostova)",
+        "Blocker: Devon Brooks waiting on staging warehouse key"
+      ];
+      function renderSearch(q) {
+        const filtered = allItems.filter(i => i.toLowerCase().includes(q.toLowerCase()));
+        searchResults.innerHTML = filtered.map(i => `<div class="p-3 rounded-lg bg-light-surface-container dark:bg-dark-surface-container-high font-body text-body-md">${i}</div>`).join('');
+      }
+      document.getElementById('open-search-btn').addEventListener('click', () => { searchModal.hidden = false; renderSearch(''); searchInput.focus(); });
+      document.getElementById('close-search-btn').addEventListener('click', () => searchModal.hidden = true);
+      searchInput.addEventListener('input', e => renderSearch(e.target.value));
+      document.addEventListener('keydown', e => {
+        if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); searchModal.hidden = false; renderSearch(''); searchInput.focus(); }
+        if (e.key === 'Escape') { searchModal.hidden = true; evDrawer.hidden = true; specsDrawer.hidden = true; }
+      });
+
+      // Local Actions: Done (particles) + Snooze + Assign + Undo
+      let lastUndo = null;
+      const toast = document.getElementById('undo-toast');
+      const undoMsg = document.getElementById('undo-msg');
+      function showUndo(msg, restoreFn) {
+        undoMsg.textContent = msg;
+        lastUndo = restoreFn;
+        toast.hidden = false;
+      }
+      document.getElementById('undo-btn').addEventListener('click', () => {
+        if (lastUndo) lastUndo();
+        toast.hidden = true;
+      });
+      function spawnParticles(el) {
+        const colors = ['#ACF847', '#FF6B81', '#FDE047', '#7DD3FC'];
+        for (let i = 0; i < 8; i++) {
+          const dot = document.createElement('span');
+          const angle = (Math.PI * 2 * i) / 8;
+          dot.className = 'particle absolute w-2.5 h-2.5 rounded-full pointer-events-none';
+          dot.style.backgroundColor = colors[i % colors.length];
+          dot.style.right = '36px';
+          dot.style.bottom = '20px';
+          dot.style.setProperty('--tx', `${Math.cos(angle) * 44}px`);
+          dot.style.setProperty('--ty', `${Math.sin(angle) * 44}px`);
+          el.appendChild(dot);
+          setTimeout(() => dot.remove(), 700);
+        }
+      }
+      document.querySelectorAll('.priority-card').forEach(card => {
+        card.querySelector('[data-action="done"]').addEventListener('click', () => {
+          spawnParticles(card);
+          card.style.opacity = '0.45';
+          showUndo('Marked done in local WorkRadar state.', () => { card.style.opacity = '1'; });
+        });
+        card.querySelector('[data-action="snooze"]').addEventListener('click', () => {
+          card.hidden = true;
+          showUndo('Snoozed for you only (still visible to teammates).', () => { card.hidden = false; });
+        });
+        card.querySelector('[data-action="assign"]').addEventListener('click', () => {
+          const lbl = card.querySelector('[data-owner-label]');
+          const prev = lbl.textContent;
+          lbl.textContent = prev === 'Jordan Taylor' ? 'Kenji Sato' : 'Jordan Taylor';
+          showUndo(`Reassigned locally to ${lbl.textContent}.`, () => { lbl.textContent = prev; });
+        });
+      });
+    })();
+  </script>
+
+
+</body></html>
