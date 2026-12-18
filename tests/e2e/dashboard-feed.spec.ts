@@ -104,3 +104,14 @@ test.setTimeout(180000);test('eight approved widths, themes, text growth and key
   await page.evaluate(()=>{(document.activeElement as HTMLElement|null)?.blur();window.scrollTo(0,0);});await page.keyboard.press('Tab');await expect(page.getByRole('link',{name:'Skip to content'})).toBeFocused();
   expect(hydration).toEqual([]);
 });
+
+test('entrance motion runs by default and is disabled under reduced motion',async({browser})=>{
+  const animated=await browser.newContext();const a=await animated.newPage();
+  await a.goto('/');await expect(a.getByRole('heading',{name:'Hi, Jordan.'})).toBeVisible();
+  expect(await a.locator('.metric-card').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('popEnter');
+  await animated.close();
+  const calm=await browser.newContext({reducedMotion:'reduce'});const c=await calm.newPage();
+  await c.goto('/');await expect(c.getByRole('heading',{name:'Hi, Jordan.'})).toBeVisible();
+  expect(await c.locator('.metric-card').first().evaluate(el=>getComputedStyle(el).animationName)).toBe('none');
+  await calm.close();
+});

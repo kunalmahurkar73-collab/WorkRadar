@@ -30,7 +30,7 @@ export function SimulatedBriefing({ actor, items }: { actor: string; items: read
       <div className="row"><Badge tone="low">{fallback ? 'Rule-based fallback' : 'Simulated provider'}</Badge><Badge tone="warning">Advisory only</Badge></div>
       {!result ? <p role="status" className="briefing-note">Preparing simulated briefing…</p>
         : claims.length === 0 ? <p className="briefing-note">No briefing items are available for this demo view.</p>
-        : <ul className="briefing-claims" aria-label="Simulated briefing items">{claims.map(claim => <li key={claim.itemId}><Link href={routes.workItem(claim.itemId)}>{claim.text}</Link><small className="mono"> Evidence: {claim.evidenceIds.join(', ')}</small></li>)}</ul>}
+        : <ul className="briefing-claims" aria-label="Simulated briefing items">{claims.map((claim, index) => <li key={claim.itemId} style={{ ['--i' as string]: index }}><Link href={routes.workItem(claim.itemId)}>{claim.text}</Link><small className="mono"> Evidence: {claim.evidenceIds.join(', ')}</small></li>)}</ul>}
       <p className="briefing-note">Priority ordering is deterministic and unchanged; this summary never changes ranking or any record.</p>
     </div>
   );
