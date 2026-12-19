@@ -415,3 +415,44 @@ a.metric-link{display:grid!important}
 .thumbs button:hover{transform:scale(1.15)}
 @media(prefers-reduced-motion:reduce){.feedback-link,.rating-pill,.thumbs button{transition:none!important}.feedback-link:hover,.rating-pill:hover,.thumbs button:hover{transform:none}}
 .storage-banner{max-width:1440px;margin:0 auto 8px;padding:12px 18px;border:2px solid #C25B00;border-radius:16px;background:color-mix(in srgb,#F2A900 18%,var(--surface));color:var(--text);font-size:14px}
+
+/* ===== Friend-test fixes (D-4..D-6): blocked info above the fold, details at a glance, source icons, search suggestions ===== */
+.source-icon{display:inline-grid;place-items:center;border-radius:6px;flex:none;vertical-align:middle}
+.source-tag{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 3px}
+.inspect-source{display:flex;align-items:center;gap:8px}
+.activity-list li>span{display:flex;align-items:center;justify-content:space-between;gap:8px;float:none}
+
+.blocked-now{margin:0 0 20px;padding:14px 18px;border:2px solid #E5384F;border-radius:22px;background:color-mix(in srgb,#E5384F 9%,var(--surface));animation:popEnter 420ms var(--ease-spring)}
+.blocked-now[data-empty="true"]{border-color:#2FBF71;background:color-mix(in srgb,#2FBF71 10%,var(--surface))}
+.blocked-now-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}.blocked-now-head strong{font:800 18px Sora,Arial,sans-serif}.blocked-now-head span{font-size:13px;opacity:.8}
+.blocked-now ul{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:12px}
+.blocked-now li{display:grid;grid-template-columns:48px 1fr;grid-template-areas:"av who" "txt txt";gap:6px 12px;align-items:center;padding:10px 12px;border-radius:16px;background:var(--surface);border:1px solid var(--outline)}
+.blocked-now li .avatar{grid-area:av;width:48px;height:48px;box-shadow:0 0 0 3px #E5384F}
+.blocked-now li>div{grid-area:who;display:grid}.blocked-now li small{color:var(--primary);font-weight:800}
+.blocked-now li p{grid-area:txt;margin:0;display:grid;gap:2px;font-size:14px}.blocked-now li p span{opacity:.85}
+
+.glance{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin-top:14px;padding-top:14px;border-top:1px solid color-mix(in srgb,var(--primary) 30%,transparent)}
+.glance-item{display:flex;align-items:center;gap:10px;min-width:0}.glance-item>span{display:grid;min-width:0}
+.glance-item small{font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;display:block}
+.glance-item strong{overflow-wrap:anywhere}.glance-item em{font-style:normal;font-size:12px;font-weight:800}
+.glance-item[data-blocked="true"]{border-left:4px solid #E5384F;padding-left:10px}
+.glance-item .avatar{width:44px;height:44px}
+@media(min-width:768px){
+  .detail-grid>.detail-actions{grid-column:1;grid-row:2}
+  .detail-grid>.detail-evidence{grid-column:1;grid-row:3}
+  .detail-grid>.detail-facts{grid-column:2;grid-row:1 / span 4}
+}
+
+.search-suggest{display:grid;gap:12px;margin-top:8px}
+.suggest-chips{display:flex;flex-wrap:wrap;gap:10px}
+.browse-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.browse-list li{display:grid;grid-template-columns:40px 1fr;grid-template-areas:"av title" "av sub";gap:0 12px;align-items:center;padding:10px 14px;border:2px solid var(--outline);border-radius:16px;background:var(--surface);transition:transform 200ms var(--ease-spring),border-color 160ms}
+.browse-list li:hover{transform:translateX(4px);border-color:var(--primary)}
+.browse-list .avatar{grid-area:av;width:40px;height:40px}.browse-list a{grid-area:title;text-decoration:none;font-weight:600}.browse-list small{grid-area:sub;opacity:.8}
+@media(prefers-reduced-motion:reduce){.blocked-now,.browse-list li{animation:none!important;transition:none!important}.browse-list li:hover{transform:none}}
+@media(max-width:767px){
+  .detail-page .page-heading{padding:14px 16px}.detail-page .page-heading h1{font-size:26px;margin-bottom:2px}.detail-page .page-heading .snapshot-pill{display:none}
+  .detail-hero h2{font-size:22px}.detail-hero .detail-score{font-size:16px;margin:8px 0 2px}
+  .glance{margin-top:10px;padding-top:10px;gap:10px}
+  .demo-disclaimer{font-size:10px}
+}

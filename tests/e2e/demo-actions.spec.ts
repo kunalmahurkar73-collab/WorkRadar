@@ -39,7 +39,7 @@ test('shared local Done persists, excludes feed, and targeted Undo restores it',
 test('Assign changes effective owner across fictional views without changing fixture',async({page})=>{
   await page.goto('/work-items/DEMO-402');await expect(page.getByRole('heading',{name:'Work Item Details'})).toBeVisible();
   await page.getByRole('button',{name:'Assign Owner'}).press('Enter');await page.getByRole('dialog',{name:'Assign Owner'}).getByLabel('Fictional delivery owner').selectOption('Maya Patel');await page.getByRole('dialog',{name:'Assign Owner'}).getByRole('button',{name:'Confirm local action'}).click();
-  await expect(page.getByRole('main').getByText('Maya Patel')).toBeVisible();
+  await expect(page.locator('.detail-facts').getByText('Maya Patel')).toBeVisible();
   await shot(page,'assigned-owner-1440-light');
   await page.getByLabel('Demo view').selectOption('Maya Patel');await expect(page.getByRole('heading',{name:'Work Item Details'})).toBeVisible();
   await page.getByLabel('Demo view').selectOption('Kenji Sato');await expect(page.getByRole('heading',{name:'Work item unavailable'})).toBeVisible();
