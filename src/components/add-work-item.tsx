@@ -13,7 +13,7 @@ export function AddWorkItem() {
   const [toast, setToast] = useState('');
   useEffect(() => { if (!toast) return; const timer = setTimeout(() => setToast(''), 4000); return () => clearTimeout(timer); }, [toast]);
   return <>
-    <button type="button" className="add-fab" aria-label="Add work item" onClick={() => setOpen(true)}><span className="add-fab-plus" aria-hidden="true">+</span><span className="add-fab-text" aria-hidden="true">Add item</span></button>
+    <button type="button" className="add-fab" onClick={() => setOpen(true)}><span className="add-fab-plus" aria-hidden="true">+</span><span className="add-fab-text">Add work item</span></button>
     {open && <AddWorkItemDialog onClose={() => setOpen(false)} onAdded={title => setToast(`Added “${title}” — ranked with the same scoring as every item`)} />}
     {toast && <div className="add-toast toast-in" role="status">{toast}</div>}
   </>;
