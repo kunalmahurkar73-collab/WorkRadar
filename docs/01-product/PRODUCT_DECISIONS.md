@@ -83,6 +83,7 @@ Approved in conversation; concise paraphrases. D28 expanded by D51. Verification
 | D78 | Supabase persistence approved: owner approved the Step 9 data plan (four tables, one browser per namespace, no deletes, 24-hour expiry) and authorized the Step 10 build with a free-tier project, public key only, and IndexedDB retained as the default fallback. Supersedes the D76 database deferral for this project. | D56; D76; STEP9_DATA_PLAN.md |
 | D79 | User-added demo work items approved: testers may add made-up items (title, owner, due date, impact, blocked) stored in a fifth Supabase table `demo_work_items` via public-key RPC only (`demo_item_list`, `demo_item_create`). Max 20 per browser, restricted characters, links rejected, cleared by Reset Demo and the 24-hour expiry. Items are scored by the same deterministic rules and stay owner-scoped. Real or confidential data remains prohibited (D66); the form carries a visible warning. | D66; D78; CONFIDENTIALITY_REQUIREMENTS.md |
 | D80 | Synthetic dataset extended at owner request: fictional job roles for the seven personas, Slack added as an eighth synthetic source, eight more mock evidence notes (16 total), and a `Fetched from` origin (for example Slack #release-train, Jira board, PR number, email thread) shown beside every evidence note. Scoring inputs and the six canonical items are unchanged; all content stays fictional (D66). | D66; D77; CONFIDENTIALITY_REQUIREMENTS.md |
+| D81 | Step 11 tester feedback approved: in-app "Give feedback" (rating 1–5, area, optional 300-character comment) and thumbs on Ask Radar answers, stored in a sixth Supabase table `demo_feedback` via one insert-only public-key RPC (`demo_feedback_submit`). No personal data, links or emails accepted; 40 submissions per browser per day; the owner reads results in the Supabase dashboard. Feedback survives Reset Demo. Live tests use `playwright.live.config.ts`; the live test report must contain only actual results (no fabricated friend-test evidence). | D66; D78; D79; RELEASE_CRITERIA.md |
 
 D56–D66 explicitly approved 16 December 2026. Verification references are planned, not executed. D66 applies to every release. D02 describes geographic scope only, not actual organization identity.
 
@@ -90,4 +91,4 @@ D67–D76 explicitly approved 16 December 2026. Baseline v3.0.2; later approved 
 
 D77 approved by the owner 18 December 2026. D77 supersedes D74 only on genuine runtime AI; D74's 180 draft cases remain preserved and the original assignment's AI-workflow expectation must be reviewed against the Requirements folder before submission.
 
-D78, D79 and D80 approved by the owner 18 December 2026; R3–R4 remain out of scope.
+D78, D79, D80 and D81 approved by the owner 18 December 2026; R3–R4 remain out of scope.

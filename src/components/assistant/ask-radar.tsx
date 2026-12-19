@@ -1,4 +1,5 @@
 'use client';
+import { useFeedback } from '@/components/feedback/use-feedback';
 import Link from 'next/link';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useDemoView } from '@/components/app-shell';
@@ -16,6 +17,13 @@ import { routes } from '@/lib/routes';
 interface Message { readonly id: number; readonly role: 'user' | 'radar'; readonly words: readonly string[]; readonly shown: number; readonly links: readonly AssistantLink[] }
 const reduced = () => typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+function Thumbs() {
+  const send = useFeedback();
+  const [vote, setVote] = useState<'answer_helpful' | 'answer_unhelpful' | null>(null);
+  const { actor } = useDemoView();
+  async function cast(kind: 'answer_helpful' | 'answer_unhelpful') { if (vote) return; setVote(kind); const result = await send({ kind, area: 'ask_radar', rating: null, comment: null, actor }); if (!result.ok) setVote(null); }
+  return <div className="thumbs" role="group" aria-label="Was this answer helpful?">{vote ? <span role="status">Thanks for the feedback</span> : <><button type="button" onClick={() => void cast('answer_helpful')} aria-label="Helpful answer">👍</button><button type="button" onClick={() => void cast('answer_unhelpful')} aria-label="Not helpful answer">👎</button></>}</div>;
+}
 export function AskRadar() {
   // Remount per demo view so a conversation never carries answers across actors (scope isolation).
   const { actor } = useDemoView();
@@ -98,6 +106,7 @@ function AskRadarPanel() {
               return (
                 <div key={message.id} className={`msg ${message.role === 'user' ? 'user' : 'bot'}`}>
                   {text}{streaming && <span className="cursor" aria-hidden="true" />}
+                  {message.role === 'radar' && !streaming && <Thumbs />}
                   {message.role === 'radar' && !streaming && message.links.length > 0 && (
                     <div className="msg-links" aria-label="Related work items">{message.links.map((link, index) => <Link key={link.id} href={routes.workItem(link.id)} style={{ ['--i' as string]: index }}>{link.label}</Link>)}</div>
                   )}
