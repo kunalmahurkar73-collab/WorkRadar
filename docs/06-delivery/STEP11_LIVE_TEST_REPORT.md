@@ -22,13 +22,13 @@ Result: desktop 10/10, iPhone 10/10, Android 9/10 plus one flaky retry-pass (see
 ## 2. Defects found during Step 11 (actual)
 | ID | Finding | Severity | Status |
 |----|---------|----------|--------|
-| D-1 | Android/touch profile: "View items →" hint on the Immediate Attention card had contrast 4.38:1 (needs 4.5:1) while fading in. Intermittent because it depended on transition timing. | Serious (WCAG 1.4.3) | Fixed in commit 2ada49e; **re-run on live after redeploy still required** |
+| D-1 | Android/touch profile: "View items →" hint on the Immediate Attention card had contrast 4.38:1 (needs 4.5:1) while fading in. Intermittent because it depended on transition timing. | Serious (WCAG 1.4.3) | Fixed in commit 2ada49e. Verified on the live site: LT-07 passed 3 of 3 runs on each of the three profiles (9 of 9) after deployment; the Android failure had previously reproduced in roughly 1 of 4 runs |
 | D-2 | With the database unreachable the app showed no sign that changes would not be saved. | Moderate | Fixed (storage banner), verified by LT-06 |
 | D-3 | Radar ripple animation briefly pushed the page wider than the screen at 768 px (intermittent local test failure). | Minor | Fixed |
 
 ## 3. Not yet evidenced (must be completed before sign-off)
 - [ ] Friend session on a real phone (script: `STEP11_FRIEND_TEST_SCRIPT.md`) — tick list, device/browser, feedback.
-- [ ] Re-run of LT-07 on live after the D-1 fix is deployed (all three profiles).
+- [x] Re-run of LT-07 on live after the D-1 fix is deployed (all three profiles): 9/9 passes.
 - [ ] Review of rows in the Supabase `demo_feedback` table (owner).
 - [ ] Manual screen-reader pass and contrast check of text over the animated background (automated axe cannot judge this).
 - [ ] Sign-off per RELEASE_CRITERIA.md (product owner; engineering; QA; security/privacy as applicable).
