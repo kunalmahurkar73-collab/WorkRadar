@@ -12,17 +12,19 @@ import { AddWorkItem } from '@/components/add-work-item';
 import { AskRadar } from '@/components/assistant/ask-radar';
 import { MotionEffects } from '@/components/ui/motion-effects';
 
-interface DemoContext { actor:Persona; setActor:(actor:Persona)=>void; theme:'light'|'dark'; toggleTheme:()=>void; searchQuery:string;setSearchQuery:(value:string)=>void;searchFilters:SearchFilters;setSearchFilters:(value:SearchFilters)=>void }
+export type QuickView='all'|'focus'|'attention'|'possible'|'blocked';
+interface DemoContext { quickView:QuickView;setQuickView:(view:QuickView)=>void; actor:Persona; setActor:(actor:Persona)=>void; theme:'light'|'dark'; toggleTheme:()=>void; searchQuery:string;setSearchQuery:(value:string)=>void;searchFilters:SearchFilters;setSearchFilters:(value:SearchFilters)=>void }
 const Context=createContext<DemoContext|null>(null);
 export function useDemoView():DemoContext { const value=useContext(Context); if(!value) throw new Error('Demo view provider missing'); return value; }
 export function DemoProvider({children}:{children:ReactNode}) {
   const [actor,setActor]=useState<Persona>('Jordan Taylor');
   const [theme,setTheme]=useState<'light'|'dark'>('light');
+  const [quickView,setQuickView]=useState<QuickView>('all');
   const [searchQuery,setSearchQuery]=useState('');
   const [searchFilters,setSearchFilters]=useState<SearchFilters>(EMPTY_SEARCH_FILTERS);
   useEffect(()=>{document.documentElement.dataset.theme=theme;},[theme]);
-  const selectActor=(next:Persona)=>{setActor(next);setSearchQuery('');setSearchFilters(EMPTY_SEARCH_FILTERS);};
-  return <Context.Provider value={{actor,setActor:selectActor,theme,toggleTheme:()=>setTheme(current=>current==='light'?'dark':'light'),searchQuery,setSearchQuery,searchFilters,setSearchFilters}}><DemoActionProvider>{children}</DemoActionProvider></Context.Provider>;
+  const selectActor=(next:Persona)=>{setActor(next);setQuickView('all');setSearchQuery('');setSearchFilters(EMPTY_SEARCH_FILTERS);};
+  return <Context.Provider value={{quickView,setQuickView,actor,setActor:selectActor,theme,toggleTheme:()=>setTheme(current=>current==='light'?'dark':'light'),searchQuery,setSearchQuery,searchFilters,setSearchFilters}}><DemoActionProvider>{children}</DemoActionProvider></Context.Provider>;
 }
 function PersonaMenu({actor,onPick}:{actor:Persona;onPick:(person:Persona)=>void}){
   const [open,setOpen]=useState(false);const ref=useRef<HTMLDivElement>(null);

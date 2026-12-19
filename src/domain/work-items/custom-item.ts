@@ -17,7 +17,7 @@ export type CustomItemError = 'TITLE'|'OWNER'|'DUE'|'IMPACT'|'NOTE';
 export function allowedOwners(actor:string):readonly Persona[] { return actor==='Jordan Taylor'?DELIVERY_OWNER_CANDIDATES:PERSONAS.filter(person=>person===actor); }
 export function validateCustomItem(input:CustomItemInput, actor:string):CustomItemError|null {
   const title=input.title.trim();
-  if(title.length<3||title.length>80||!SAFE_TEXT.test(title))return 'TITLE';
+  if(title.length<3||title.length>80||!SAFE_TEXT.test(title)||!/[A-Za-z0-9]/.test(title))return 'TITLE';
   if(!allowedOwners(actor).includes(input.owner))return 'OWNER';
   if(!/^\d{4}-\d{2}-\d{2}$/.test(input.dueDate)||Number.isNaN(Date.parse(input.dueDate))||input.dueDate<DUE_MIN||input.dueDate>DUE_MAX)return 'DUE';
   if(input.impact!==null&&![25,50,75,100].includes(input.impact))return 'IMPACT';

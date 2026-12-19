@@ -373,3 +373,27 @@ select:not(.persona-switch select){background-image:url("data:image/svg+xml,%3Cs
 .radar-alert .radar-core{transform:rotate(45deg)}
 @media(prefers-reduced-motion:reduce){.avatar-eye,.avatar-art,.card-blocked .avatar-art,.radar::before,.radar::after,.radar-core,.radar-label{animation:none!important;transition:none!important}.avatar-art:hover{transform:none}}
 .who-list li{grid-template-columns:48px 1fr;align-items:center;gap:12px}.who-list li>div{display:grid;gap:2px}.who-list .avatar{width:48px;height:48px}
+
+/* Clickable metric cards + quick view banner */
+a.metric-link{display:block;text-decoration:none;color:#1A2E00;cursor:pointer;position:relative}
+.metric-go{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:13px;opacity:0;transform:translateX(-6px);transition:opacity 200ms,transform 240ms var(--ease-spring)}
+a.metric-link:hover .metric-go,a.metric-link:focus-visible .metric-go{opacity:1;transform:none}
+@media(hover:none){.metric-go{opacity:.85;transform:none}}
+a.metric-link:active{transform:scale(.97)}
+.quick-view{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 16px;border:2px solid var(--primary);border-radius:18px;background:color-mix(in srgb,var(--primary) 10%,var(--surface));animation:popEnter 380ms var(--ease-spring)}
+
+/* ===== Layout fixes from full-page review ===== */
+a.metric-link{display:grid!important}
+.metric-go{align-self:end}
+@media(min-width:768px){
+  .detail-grid{align-items:start;grid-auto-flow:row}
+  .detail-grid>.detail-hero{grid-column:1;grid-row:1}
+  .detail-grid>.detail-evidence{grid-column:1;grid-row:2}
+  .detail-grid>.detail-facts{grid-column:2;grid-row:1 / span 3}
+}
+/* Long evidence lists scroll inside their card instead of stretching the page. */
+.activity-scroll{max-height:560px;overflow:auto;padding-right:6px;scrollbar-width:thin;mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent);-webkit-mask-image:linear-gradient(to bottom,#000 calc(100% - 28px),transparent)}
+.activity-scroll:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+/* Keep the end of every page clear of the floating buttons. */
+.app-main{padding-bottom:110px}
+@media(max-width:767px){.app-main{padding-bottom:150px}}
