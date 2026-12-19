@@ -346,3 +346,30 @@ select:not(.persona-switch select){background-image:url("data:image/svg+xml,%3Cs
 @media(max-width:767px){.persona-list{position:fixed;left:12px;right:12px;top:auto;bottom:80px;width:auto;max-height:70vh;overflow:auto}}
 @media(prefers-reduced-motion:reduce){.persona-list,.persona-option{animation:none!important;transition:none!important}.persona-option:hover{transform:none}}
 .persona-menu{font-size:16px}.persona-menu .avatar{font-size:13px;font-weight:800;display:grid;place-items:center;border-radius:50%}
+
+/* ===== Avatars with character art + radar companion motion ===== */
+.avatar-art{padding:0;overflow:hidden;border:2px solid color-mix(in srgb,var(--text) 14%,transparent);transition:transform 260ms var(--ease-spring)}
+.avatar-art svg{width:100%;height:100%;display:block}
+.avatar-art:hover{transform:scale(1.14) rotate(-4deg)}
+.avatar-eye{transform-box:fill-box;transform-origin:center;animation:blink 5.5s infinite;animation-delay:var(--blink-delay,0ms)}
+@keyframes blink{0%,93%,100%{transform:scaleY(1)}96%{transform:scaleY(.08)}}
+.team-grid .avatar{width:60px;height:60px}
+.card-blocked .avatar-art{box-shadow:0 0 0 3px #E5384F;animation:blockedPulse 1.8s ease-in-out infinite}
+@keyframes blockedPulse{50%{box-shadow:0 0 0 6px #E5384F44}}
+.priority-meta .avatar,.persona-pill .avatar,.persona-option .avatar{flex:none}
+
+.radar{position:relative}
+.radar::before{content:"";position:absolute;inset:3px;border-radius:50%;background:conic-gradient(from 0deg,transparent 0 62%,color-mix(in srgb,currentColor 55%,transparent) 100%);animation:sweep 3.2s linear infinite;pointer-events:none}
+.radar::after{content:"";position:absolute;inset:-4px;border-radius:50%;border:2px solid currentColor;opacity:0;animation:ripple 2.8s ease-out infinite;pointer-events:none}
+.radar-core{position:relative;z-index:1}
+.radar-calm .radar-core,.radar-scanning .radar-core{animation:breathe 3.4s ease-in-out infinite!important}
+.radar-alert .radar-core{animation:breathe 900ms ease-in-out infinite!important}
+.radar-alert::before{animation-duration:1.4s}.radar-alert::after{animation-duration:1.2s}
+.radar-focused::before{animation-duration:2.2s}
+@keyframes sweep{to{transform:rotate(360deg)}}
+@keyframes ripple{0%{transform:scale(.9);opacity:.55}100%{transform:scale(1.55);opacity:0}}
+@keyframes breathe{0%,100%{transform:scale(1)}50%{transform:scale(1.22)}}
+.radar-label{animation:floaty 3.4s ease-in-out infinite}
+.radar-alert .radar-core{transform:rotate(45deg)}
+@media(prefers-reduced-motion:reduce){.avatar-eye,.avatar-art,.card-blocked .avatar-art,.radar::before,.radar::after,.radar-core,.radar-label{animation:none!important;transition:none!important}.avatar-art:hover{transform:none}}
+.who-list li{grid-template-columns:48px 1fr;align-items:center;gap:12px}.who-list li>div{display:grid;gap:2px}.who-list .avatar{width:48px;height:48px}

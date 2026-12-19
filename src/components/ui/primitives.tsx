@@ -9,7 +9,47 @@ export function Badge({ tone, children }: { tone: Tone; children: ReactNode }) {
 export function NumericBadge({ value, label }: { value: number; label: string }) { return <span className="badge mono" aria-label={`${label}: ${value}`}>{value} <span>{label}</span></span>; }
 export function StatusDot({ tone, label }: { tone: Tone; label: string }) { return <span className="row"><span className={`status-dot ${tone}`} aria-hidden="true" />{label}</span>; }
 export function EvidenceChip({ count }: { count: number }) { return <span className="badge low">{count} evidence {count === 1 ? 'source' : 'sources'}</span>; }
-export function Avatar({ name }: { name: string }) { const initials = name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase(); const hue = [...name].reduce((sum, char) => (sum * 31 + char.charCodeAt(0)) % 360, 7); return <span className="avatar" role="img" aria-label={name} style={{ background: `linear-gradient(135deg, hsl(${hue} 85% 78%), hsl(${(hue + 50) % 360} 80% 68%))`, color: '#1b1030' }}>{initials}</span>; }
+type Look = { skin: string; hair: string; shirt: string; bg: string; style: 'short' | 'bob' | 'long' | 'bun' | 'curly' | 'spiky'; glasses?: boolean; beard?: boolean };
+// Fictional, code-drawn characters (no photos, no third-party assets): one distinct look per persona.
+const LOOKS: Readonly<Record<string, Look>> = {
+  'Jordan Taylor': { skin: '#C68642', hair: '#2B1B12', shirt: '#5200B5', bg: '#CDB8FF', style: 'short', beard: true },
+  'Maya Patel': { skin: '#A9704F', hair: '#1A1A1A', shirt: '#FF6B8B', bg: '#FFD0DB', style: 'bob' },
+  'Kenji Sato': { skin: '#F1C7A0', hair: '#111111', shirt: '#1F7A8C', bg: '#BFEFF5', style: 'spiky', glasses: true },
+  'Marcus Chen': { skin: '#E8B98A', hair: '#222222', shirt: '#2E4057', bg: '#C9D6EA', style: 'short' },
+  'Sara Al-Mansoor': { skin: '#D9A27C', hair: '#3B2314', shirt: '#9B5DE5', bg: '#E6D4FF', style: 'long' },
+  'Elena Rostova': { skin: '#F4D3B5', hair: '#A0522D', shirt: '#2FBF71', bg: '#CFF5DF', style: 'bun' },
+  'Devon Brooks': { skin: '#8D5524', hair: '#1A1209', shirt: '#F2C94C', bg: '#FFF0B8', style: 'curly', glasses: true },
+};
+function Hair({ look }: { look: Look }) {
+  const c = look.hair;
+  switch (look.style) {
+    case 'bob': return <><path d="M16 34c0-14 7-20 16-20s16 6 16 20v10c0 2-3 3-5 1l-1-14H22l-1 14c-2 2-5 1-5-1z" fill={c} /><path d="M20 27c5-2 11-6 13-10 3 4 8 8 11 10-1-9-6-13-12-13s-11 4-12 13z" fill={c} /></>;
+    case 'long': return <><path d="M15 36c0-15 7-22 17-22s17 7 17 22v16c0 2-4 3-6 0l-2-18H23l-2 18c-2 3-6 2-6 0z" fill={c} /><path d="M20 27c5-3 10-6 12-11 3 5 8 8 12 11-1-9-6-13-12-13s-11 4-12 13z" fill={c} /></>;
+    case 'bun': return <><circle cx="32" cy="10" r="6" fill={c} /><path d="M19 28c0-9 5-14 13-14s13 5 13 14c-5-1-9-4-13-8-3 4-8 7-13 8z" fill={c} /></>;
+    case 'curly': return <><circle cx="21" cy="22" r="6" fill={c} /><circle cx="28" cy="16" r="6" fill={c} /><circle cx="37" cy="16" r="6" fill={c} /><circle cx="44" cy="22" r="6" fill={c} /><circle cx="19" cy="30" r="4" fill={c} /><circle cx="45" cy="30" r="4" fill={c} /></>;
+    case 'spiky': return <path d="M18 27l2-12 6 6 3-10 5 9 5-9 3 10 6-6 2 12c-5-3-9-5-14-5s-13 2-18 5z" fill={c} />;
+    default: return <path d="M18 29c0-10 6-16 14-16s14 6 14 16c-4-3-9-6-14-6s-10 3-14 6z" fill={c} />;
+  }
+}
+export function Avatar({ name }: { name: string }) {
+  const look = LOOKS[name];
+  const initials = name.split(' ').map(part => part[0]).slice(0, 2).join('').toUpperCase();
+  if (!look) return <span className="avatar" role="img" aria-label={name}>{initials}</span>;
+  const delay = `${(name.length * 370) % 4000}ms`;
+  return <span className="avatar avatar-art" role="img" aria-label={name} style={{ background: look.bg, ['--blink-delay' as string]: delay }}>
+    <svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">
+      <path d="M8 64c0-13 10-19 24-19s24 6 24 19z" fill={look.shirt} />
+      <rect x="27" y="38" width="10" height="9" rx="4" fill={look.skin} />
+      <ellipse cx="32" cy="29" rx="13" ry="14.5" fill={look.skin} />
+      <Hair look={look} />
+      {look.beard && <path d="M20 31c0 11 6 15 12 15s12-4 12-15c-2 5-6 7-12 7s-10-2-12-7z" fill={look.hair} opacity=".92" />}
+      <g className="avatar-eyes"><ellipse className="avatar-eye" cx="26.5" cy="30" rx="1.7" ry="2.2" fill="#1b1030" /><ellipse className="avatar-eye" cx="37.5" cy="30" rx="1.7" ry="2.2" fill="#1b1030" /></g>
+      {look.glasses && <g fill="none" stroke="#1b1030" strokeWidth="1.4"><circle cx="26.5" cy="30" r="4.6" /><circle cx="37.5" cy="30" r="4.6" /><path d="M31 30h2" /></g>}
+      <path d="M27.5 37.5c2.5 2.2 6.5 2.2 9 0" fill="none" stroke="#1b1030" strokeWidth="1.5" strokeLinecap="round" opacity={look.beard ? 0.0 : 1} />
+      {look.beard && <path d="M28 38.5c2.5 1.6 5.5 1.6 8 0" fill="none" stroke="#f7e8d8" strokeWidth="1.3" strokeLinecap="round" />}
+    </svg>
+  </span>;
+}
 export function AvatarGroup({ names }: { names: string[] }) { return <div className="avatar-group" aria-label="Fictional team members">{names.map(name => <Avatar key={name} name={name} />)}</div>; }
 export function Field({ label, error, id, ...props }: InputHTMLAttributes<HTMLInputElement> & { label: string; error?: string }) { const generated = useId(); const fieldId = id ?? generated; return <div className="field"><label htmlFor={fieldId}>{label}</label><input {...props} id={fieldId} aria-invalid={Boolean(error)} aria-describedby={error ? `${fieldId}-error` : undefined} />{error && <span id={`${fieldId}-error`} role="alert">{error}</span>}</div>; }
 export function SelectField({ label, children, id, ...props }: SelectHTMLAttributes<HTMLSelectElement> & { label: string; children: ReactNode }) { const generated = useId(); const fieldId = id ?? generated; return <div className="field"><label htmlFor={fieldId}>{label}</label><select {...props} id={fieldId}>{children}</select></div>; }
