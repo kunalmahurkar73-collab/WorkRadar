@@ -378,7 +378,7 @@ select:not(.persona-switch select){background-image:url("data:image/svg+xml,%3Cs
 a.metric-link{display:block;text-decoration:none;color:#1A2E00;cursor:pointer;position:relative}
 .metric-go{display:inline-block;margin-top:8px;font-style:normal;font-weight:800;font-size:13px;opacity:0;transform:translateX(-6px);transition:opacity 200ms,transform 240ms var(--ease-spring)}
 a.metric-link:hover .metric-go,a.metric-link:focus-visible .metric-go{opacity:1;transform:none}
-@media(hover:none){.metric-go{opacity:.85;transform:none}}
+@media(hover:none){.metric-go{opacity:1;transform:none;transition:none}}
 a.metric-link:active{transform:scale(.97)}
 .quick-view{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:0 0 16px;padding:12px 16px;border:2px solid var(--primary);border-radius:18px;background:color-mix(in srgb,var(--primary) 10%,var(--surface));animation:popEnter 380ms var(--ease-spring)}
 

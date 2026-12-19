@@ -92,7 +92,7 @@ test('LT-07 accessibility (axe WCAG 2.1 A/AA) on every route', async ({ page }) 
   for (const route of ROUTES) {
     await page.goto(route); await expect(page.locator('main')).toBeVisible(); await page.waitForTimeout(600);
     const results = await new AxeBuilder({ page }).withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
-    expect(results.violations.map(v => `${route}: ${v.id} x${v.nodes.length}`)).toEqual([]);
+    expect(results.violations.map(v => `${route}: ${v.id} x${v.nodes.length} ${v.nodes.map(n => n.target.join(' ') + ' ' + (n.any[0]?.message ?? '')).join(' ; ')}`)).toEqual([]);
   }
 });
 
