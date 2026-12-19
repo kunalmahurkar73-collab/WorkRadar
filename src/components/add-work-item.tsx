@@ -58,6 +58,7 @@ function AddWorkItemDialog({ onClose, onAdded }: { onClose: () => void; onAdded:
       <label className="add-item-check"><input type="checkbox" checked={blocked} onChange={event => setBlocked(event.target.checked)} /> This item is blocked</label>
       {blocked && <div className="field"><label htmlFor="new-item-note">What is blocking it? (optional)</label><input id="new-item-note" value={note} maxLength={80} onChange={event => setNote(event.target.value)} autoComplete="off" /></div>}
       {error && <p role="alert" className="add-item-error">{error}</p>}
+      <p className="storage-note" data-storage={actions.storage}>{actions.storage==='supabase'?'Saved to the Supabase cloud database (anonymous, expires after 24 hours).':'Saved in this browser only. Not connected to Supabase in this environment.'}</p>
       <p className="muted">{used} of {MAX_CUSTOM_ITEMS} added. It is ranked by the same deterministic scoring as every other item.</p>
       <div className="row"><Button onClick={onClose}>Cancel</Button><Button variant="primary" type="submit" loading={busy} disabled={!actions.ready || actions.error}>Add item</Button></div>
     </form>

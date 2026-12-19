@@ -15,13 +15,14 @@ import { customItemProfile,customItemToWorkItem,validateCustomItem,type CustomIt
 
 export type CreateItemResult={ok:true;item:CustomItemRecord}|{ok:false;code:'INVALID'|'LIMIT'|'STORAGE_UNAVAILABLE'};
 
-interface ActionsContext {ready:boolean;error:boolean;state:DemoState;items:readonly WorkItem[];profiles:Readonly<Record<string,PriorityProfile>>;customItems:readonly CustomItemRecord[];createItem:(actor:Persona,input:CustomItemInput)=>Promise<CreateItemResult>;now:number;perform:(actor:Persona,itemId:string,action:DemoAction,expectedRevision:number,expectedEpoch:number)=>Promise<ActionResult>;undo:(actor:Persona,operationId:string)=>Promise<ActionResult>;reset:()=>Promise<boolean>}
+interface ActionsContext {storage:'supabase'|'browser';ready:boolean;error:boolean;state:DemoState;items:readonly WorkItem[];profiles:Readonly<Record<string,PriorityProfile>>;customItems:readonly CustomItemRecord[];createItem:(actor:Persona,input:CustomItemInput)=>Promise<CreateItemResult>;now:number;perform:(actor:Persona,itemId:string,action:DemoAction,expectedRevision:number,expectedEpoch:number)=>Promise<ActionResult>;undo:(actor:Persona,operationId:string)=>Promise<ActionResult>;reset:()=>Promise<boolean>}
 const Context=createContext<ActionsContext|null>(null);
 export function useDemoActions():ActionsContext {const value=useContext(Context);if(!value)throw new Error('Demo actions provider missing');return value;}
 export function DemoActionProvider({children}:{children:ReactNode}){
   const [state,setState]=useState<DemoState>(()=>freshDemoState(0));const [ready,setReady]=useState(false);const [error,setError]=useState(false);
   const [now,setNow]=useState(0);useEffect(()=>{const timer=setInterval(()=>setNow(Date.now()),30_000);return()=>clearInterval(timer);},[]);
   const store=useMemo<DemoActionStore>(()=>{const config=supabaseConfigFromEnv({NEXT_PUBLIC_SUPABASE_URL:process.env.NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY});return config?new SupabaseDemoActionStore(config):new BrowserDemoActionStore();},[]);
+  const storage=useMemo<'supabase'|'browser'>(()=>supabaseConfigFromEnv({NEXT_PUBLIC_SUPABASE_URL:process.env.NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY})?'supabase':'browser',[]);
   const customStore=useMemo<CustomItemStore>(()=>{const config=supabaseConfigFromEnv({NEXT_PUBLIC_SUPABASE_URL:process.env.NEXT_PUBLIC_SUPABASE_URL,NEXT_PUBLIC_SUPABASE_ANON_KEY:process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY});return config?new SupabaseCustomItemStore(config):new BrowserCustomItemStore();},[]);
   const [customItems,setCustomItems]=useState<readonly CustomItemRecord[]>([]);
   const baseItems=useMemo(()=>[...CANONICAL_WORK_ITEMS,...customItems.map(customItemToWorkItem)],[customItems]);
@@ -36,5 +37,5 @@ export function DemoActionProvider({children}:{children:ReactNode}){
   const reset=useCallback(async()=>{if(!namespace||error)return false;try{setState(await store.reset(namespace));await customStore.clear(namespace);setCustomItems([]);publish();return true;}catch{setError(true);return false;}},[namespace,error,store,customStore,publish]);
   const items=useMemo(()=>effectiveWorkItems(baseItems,state),[baseItems,state]);
   const profiles=useMemo<Readonly<Record<string,PriorityProfile>>>(()=>({...CANONICAL_PRIORITY_PROFILES,...Object.fromEntries(customItems.map(row=>[row.id,customItemProfile(row)]))}),[customItems]);
-  return <Context.Provider value={{ready,error,state,items,profiles,customItems,createItem,now,perform,undo,reset}}>{children}</Context.Provider>;
+  return <Context.Provider value={{storage,ready,error,state,items,profiles,customItems,createItem,now,perform,undo,reset}}>{children}</Context.Provider>;
 }
