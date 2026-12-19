@@ -71,4 +71,14 @@ describe('Simulated Radar assistant (grounded, scoped, honest)', () => {
   it('does not invent exact times for date-only deadlines', () => {
     expect(ask('Tell me about DEMO-385').text).toMatch(/time not set/);
   });
+  it('explains roles and where each piece of evidence was fetched from', () => {
+    expect(ask('Who is who on the team?').text).toMatch(/Kenji Sato — Backend Engineer/);
+    expect(ask('Tell me about Devon').text).toMatch(/Devon Brooks \(Data Engineer\)/);
+    const maya = ctxFor('Maya Patel');
+    expect(ask('what are the roles', maya).text).not.toMatch(/Kenji/);
+    const src = ask('Where does this data come from?').text;
+    expect(src).toMatch(/Slack/);
+    expect(src).toMatch(/synthetic/);
+    expect(ask('Show the evidence for DEMO-402').text).toMatch(/Slack · #release-train/);
+  });
 });

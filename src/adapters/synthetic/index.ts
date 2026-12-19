@@ -16,4 +16,5 @@ export const excelAdapter=createSyntheticAdapter('Excel');
 export const githubAdapter=createSyntheticAdapter('GitHub');
 export const confluenceAdapter=createSyntheticAdapter('Confluence');
 export const pagerDutyAdapter=createSyntheticAdapter('PagerDuty');
+export const slackAdapter=createSyntheticAdapter('Slack');
 export const SYNTHETIC_ADAPTERS: readonly SyntheticSourceAdapter[] = Object.freeze(SOURCES.map(createSyntheticAdapter));

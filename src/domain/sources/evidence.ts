@@ -1,11 +1,11 @@
-export const SOURCES = ['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty'] as const;
+export const SOURCES = ['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty','Slack'] as const;
 export type Source = (typeof SOURCES)[number];
 export type Unknownable<T> = { kind:'known'; value:T } | { kind:'unknown' };
 export const UNKNOWN: Unknownable<never> = Object.freeze({kind:'unknown'});
 export interface Evidence {
   fixtureId: string; source: Source; workItemId: string; documentedAt: Unknownable<string>;
   externalId: Unknownable<string>; externalVersion: Unknownable<string>; fixtureRevision: number;
-  summary: string; uncertainty: string | null;
+  summary: string; uncertainty: string | null; origin?: string;
 }
 export type EvidenceErrorCode = 'MALFORMED'|'DUPLICATE'|'STALE_REVISION'|'DANGLING_LINK'|'SOURCE_MISMATCH'|'UNKNOWN_ACTOR'|'UNAUTHORIZED';
 export interface EvidenceError { code: EvidenceErrorCode; fixtureId?: string; message: string }

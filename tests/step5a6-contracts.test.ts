@@ -25,7 +25,7 @@ describe('Step 5A.6 search contracts',()=>{
   it('applies actor scope before results, options, counts and filters',()=>{
     const maya=search('Maya Patel','api');expect(maya.ok).toBe(true);if(!maya.ok)return;
     expect(maya.items.map(item=>item.id)).toEqual(['DEMO-360']);
-    expect(maya.options.owners).toEqual(['Maya Patel']);expect(maya.options.stages).toEqual(['Drafting']);expect(maya.options.sources).toEqual(['Design Sample']);
+    expect(maya.options.owners).toEqual(['Maya Patel']);expect(maya.options.stages).toEqual(['Drafting']);expect(maya.options.sources).toEqual(['Design Sample','Jira']);
     const deniedSearch=search('Maya Patel','DEMO-402');expect(deniedSearch.ok&&deniedSearch.total).toBe(0);
     expect(search('Unknown Actor','api')).toEqual({ok:false,code:'UNKNOWN_ACTOR'});
   });
@@ -51,11 +51,11 @@ describe('Step 5A.6 detail and evidence contracts',()=>{
   it('keeps active classification separate from unknown lifecycle status and stage',()=>{
     const result=detail('Jordan Taylor','DEMO-402');expect(result.ok).toBe(true);if(!result.ok)return;
     expect(result.model.row.item.activity).toBe('active');expect(result.model.row.item.lifecycleStatus).toBe('unknown');expect(result.model.row.item.stage).toBe('Staging Triage');
-    expect(result.model.row.priority.kind).toBe('override');expect(result.model.historical).toHaveLength(3);
+    expect(result.model.row.priority.kind).toBe('override');expect(result.model.historical).toHaveLength(4);
   });
   it('keeps later CONF-391 outside historical evidence and preserves exact/date precision',()=>{
     const sara=detail('Sara Al-Mansoor','DEMO-391');expect(sara.ok).toBe(true);if(!sara.ok)return;
-    expect(sara.model.historical).toEqual([]);expect(sara.model.later.map(row=>row.fixtureId)).toEqual(['CONF-391']);expect(sara.model.row.item.deadline.precision).toBe('exact');
+    expect(sara.model.historical.map(row=>row.fixtureId)).toEqual(['SLK-391']);expect(sara.model.later.map(row=>row.fixtureId)).toEqual(['CONF-391']);expect(sara.model.row.item.deadline.precision).toBe('exact');
     const maya=detail('Maya Patel','DEMO-360');expect(maya.ok&&maya.model.row.item.deadline.precision).toBe('date');
   });
   it('preserves incomplete bounds, unknown upstream metadata and blocker direction',()=>{

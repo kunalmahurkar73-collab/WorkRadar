@@ -1,6 +1,15 @@
 export const SNAPSHOT_AT = '2026-12-16T17:00:00.000Z' as const;
 export const PERSONAS = ['Jordan Taylor', 'Maya Patel', 'Kenji Sato', 'Marcus Chen', 'Sara Al-Mansoor', 'Elena Rostova', 'Devon Brooks'] as const;
 export type Persona = (typeof PERSONAS)[number];
+export const PERSONA_ROLES: Readonly<Record<Persona, { title: string; focus: string }>> = Object.freeze({
+  'Jordan Taylor': { title: 'Engineering Manager', focus: 'Approves, assigns and unblocks the team' },
+  'Kenji Sato': { title: 'Backend Engineer', focus: 'Checkout API and release train' },
+  'Marcus Chen': { title: 'Security & Mobile Engineer', focus: 'Auth, token rotation and Mobile QA' },
+  'Sara Al-Mansoor': { title: 'Product Designer', focus: 'Onboarding design and handoff' },
+  'Elena Rostova': { title: 'UX Researcher', focus: 'Beta feedback and research synthesis' },
+  'Devon Brooks': { title: 'Data Engineer', focus: 'Warehouse access and backfills' },
+  'Maya Patel': { title: 'Technical Writer', focus: 'API docs and changelogs' },
+});
 export type Priority = 'Critical' | 'High' | 'Medium' | 'Low';
 export type Activity = 'active' | 'inactive' | 'unknown';
 export type Deadline = { precision: 'exact'; at: string } | { precision: 'date'; date: string };

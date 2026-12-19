@@ -13,7 +13,7 @@ import { buildDemoReadModel, DEFAULT_FILTERS, filterRanked, type FeedFilters } f
 import type { PriorityCategory } from '@/domain/priority/factors';
 
 const CATEGORIES:readonly PriorityCategory[]=['Critical','High','Medium','Low'];
-const SOURCES=['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty','Design Sample'] as const;
+const SOURCES=['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty','Slack','Design Sample'] as const;
 export function PriorityFeedScreen({reviewState='ready'}:{reviewState?:'ready'|'loading'|'empty'|'error'}) {
   const {actor}=useDemoView(); const actions=useDemoActions(); const snoozed=personalSnoozedIds(actions.state,actor,actions.now); const [filters,setFilters]=useState<FeedFilters>(DEFAULT_FILTERS);
   const result=buildDemoReadModel(actor,reviewState==='empty'?[]:actions.items,actions.profiles,reviewState==='empty'?[]:EVIDENCE_FIXTURES,SNAPSHOT_AT,snoozed,localDoneIds(actions.state));

@@ -16,7 +16,7 @@ describe('Step 5A.5 synthetic read model',()=>{
     expect(model.blockedOwners).toEqual(['Marcus Chen','Devon Brooks']);
     expect(model.categories).toEqual([{category:'Critical',confirmed:1,additionalPossible:2},{category:'High',confirmed:0,additionalPossible:5},{category:'Medium',confirmed:0,additionalPossible:5},{category:'Low',confirmed:0,additionalPossible:5}]);
     expect(model.historicalEvidence.map(row=>row.fixtureId)).not.toContain('CONF-391');
-    expect(model.laterEvidence.map(row=>row.fixtureId)).toEqual(['CONF-391']);
+    expect(model.laterEvidence.map(row=>row.fixtureId)).toEqual(['CONF-391','SLK-1402']);
   });
   it('scopes every contributor before counts, ranking and evidence',()=>{
     for(const actor of PERSONAS.filter(person=>person!=='Jordan Taylor')) {

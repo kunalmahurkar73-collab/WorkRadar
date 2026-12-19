@@ -28,7 +28,7 @@ function eligibleProof(proof:Proof,cutoff:string):boolean {
   return !!proof.reference && Number.isInteger(proof.revision) && proof.revision>0 &&
     typeof proof.observedAt==='string' && Number.isFinite(Date.parse(proof.observedAt)) &&
     Date.parse(proof.observedAt)<=Date.parse(cutoff) &&
-    ['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty','Canonical','Synthetic Test'].includes(proof.source);
+    ['Jira','Azure DevOps','Outlook','Excel','GitHub','Confluence','PagerDuty','Slack','Canonical','Synthetic Test'].includes(proof.source);
 }
 export function resolveFactor(name:FactorName,input:FactorInput,cutoff:string):FactorResolution {
   if(!Number.isFinite(Date.parse(cutoff))) throw new Error('Invalid snapshot cutoff');

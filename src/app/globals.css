@@ -215,3 +215,11 @@ body::after{width:40vmax;height:40vmax;right:-12vmax;bottom:-18vmax;background:r
 .add-fab:hover{transform:scale(1.12) rotate(90deg);background:var(--primary);color:var(--on-primary)}.add-fab:active{transform:scale(.94)}
 @media(max-width:767px){.add-fab{right:86px;bottom:92px;width:44px;height:44px}}
 @media(prefers-reduced-motion:reduce){.add-fab{transition:none!important}.add-fab:hover{transform:none}}
+
+/* Roles and sources (D79 follow-up) */
+.role-line{margin:0 0 6px;font-weight:700;color:var(--primary);font-size:13px}
+.source-chip{display:inline-block;padding:1px 8px;border-radius:9999px;border:1px solid var(--outline);background:var(--surface);font-size:12px;font-weight:800;margin:0 4px 4px 0}
+.sources-checked{margin:0 0 10px;font-size:13px}
+.fetched-from{display:block;font-weight:700}
+.who-list{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.who-list li{display:grid;gap:2px}.who-list span{font-weight:700;color:var(--primary);font-size:13px}.who-list small{color:var(--muted,inherit);opacity:.85}

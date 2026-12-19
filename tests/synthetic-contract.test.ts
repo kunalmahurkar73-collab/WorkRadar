@@ -33,7 +33,7 @@ describe('canonical synthetic baseline',()=>{
     expect(focusToday([inactive,...CANONICAL_WORK_ITEMS.slice(1)],['DEMO-402','DEMO-398']).map(item=>item.id)).toEqual(['DEMO-398']);
   });
 });
-describe('seven synthetic adapters',()=>{
+describe('eight synthetic adapters',()=>{
   for (const adapter of SYNTHETIC_ADAPTERS) {
     it(`${adapter.source}: valid, empty, malformed, duplicate and stale`,()=>{
       const valid=adapter.read(); expect(valid.ok).toBe(true);
@@ -45,10 +45,10 @@ describe('seven synthetic adapters',()=>{
       if (!stale.ok) expect(stale.errors[0].code).toBe('STALE_REVISION');
     });
   }
-  it('maps exactly eight evidence entries and refuses invented upstream metadata',()=>{
-    expect(EVIDENCE_FIXTURES).toHaveLength(8); expect(new Set(EVIDENCE_FIXTURES.map(row=>row.fixtureId)).size).toBe(8);
+  it('maps exactly sixteen evidence entries (D80 added Slack and more mock data) and refuses invented upstream metadata',()=>{
+    expect(EVIDENCE_FIXTURES).toHaveLength(16); expect(new Set(EVIDENCE_FIXTURES.map(row=>row.fixtureId)).size).toBe(16);
     expect(EVIDENCE_FIXTURES.every(row=>row.externalId.kind==='unknown' && row.externalVersion.kind==='unknown')).toBe(true);
-    expect(SYNTHETIC_ADAPTERS.flatMap(adapter=>{const result=adapter.read();return result.ok?result.records:[]})).toHaveLength(8);
+    expect(SYNTHETIC_ADAPTERS.flatMap(adapter=>{const result=adapter.read();return result.ok?result.records:[]})).toHaveLength(16);
   });
   it('rejects source mismatch and dangling reference',()=>{
     const row=EVIDENCE_FIXTURES[0]; const validIds=new Set(CANONICAL_WORK_ITEMS.map(item=>item.id));
@@ -68,7 +68,7 @@ describe('chronology and actor scope',()=>{
     expect(actorScope('Jordan Taylor').ok).toBe(true); expect(actorScope('stranger').ok).toBe(false);
     expect(itemForActor('Maya Patel','DEMO-402').ok).toBe(false);
     const maya=actorScope('Maya Patel'); expect(maya.ok&&maya.value.map(item=>item.id)).toEqual(['DEMO-360']);
-    const evidence=evidenceForActor('Maya Patel',EVIDENCE_FIXTURES); expect(evidence.ok&&evidence.value).toEqual([]);
+    const evidence=evidenceForActor('Maya Patel',EVIDENCE_FIXTURES); expect(evidence.ok&&evidence.value.map(row=>row.fixtureId)).toEqual(['JIRA-360']);
     if(maya.ok) expect(immediateAttentionCount(maya.value)).toBe(0);
   });
 });

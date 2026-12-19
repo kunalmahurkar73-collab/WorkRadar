@@ -1,7 +1,7 @@
 import type { DemoReadModel } from './demo-read-model';
 import type { RankedWorkItem } from '../domain/priority/ranking';
 import type { Evidence } from '../domain/sources/evidence';
-import { PERSONAS, type WorkItem } from '../domain/work-items/canonical';
+import { PERSONAS, PERSONA_ROLES, type WorkItem } from '../domain/work-items/canonical';
 import { WEIGHTS } from '../domain/priority/factors';
 
 // Simulated assistant (D77). Deterministic, offline and grounded: every answer is composed from the
@@ -42,7 +42,7 @@ function itemDetail(row: RankedWorkItem, ctx: AssistantContext): AssistantAnswer
     `Owner ${item.owner} · stage ${item.stage} · ${describePriority(row)} · ${formatDue(item)}.`,
     item.blocker.confirmed ? `Confirmed blocker: ${item.blocker.description}.` : `No confirmed blocker${item.blocker.description ? ` (${item.blocker.description})` : ''}.`,
     ctx.localDone.has(item.id) ? 'Locally marked Done in this demo (upstream status unchanged and unknown).' : '',
-    notes.length ? `Evidence at the 09:00 snapshot: ${notes.map(note => `${note.fixtureId} (${note.source}) — ${note.summary}`).join(' | ')}` : 'No documented evidence was available at the 09:00 snapshot.',
+    notes.length ? `Evidence at the 09:00 snapshot: ${notes.map(note => `${note.fixtureId} (${note.origin ?? note.source}) — ${note.summary}`).join(' | ')}` : 'No documented evidence was available at the 09:00 snapshot.',
     later ? `${later} later activity item(s) after 09:00 are shown separately and are not used in the briefing.` : '',
   ].filter(Boolean);
   return answer(lines.join('\n'), [row], ['Why is this ranked here?', 'What should I focus on today?', 'Who is blocked and why?']);
@@ -101,11 +101,19 @@ export function answerQuestion(question: string, ctx: AssistantContext): Assista
     return answer(parts.join(' '), [...critical, ...possible]);
   }
 
+  if (has(q, /\b(roles?|who is who|who does what|job titles?|who works|org chart|team members)\b/)) {
+    const people = PERSONAS.filter(name => ctx.actor === 'Jordan Taylor' || name === ctx.actor || name === 'Jordan Taylor');
+    return answer(`Here is the (fictional) team: ${people.map(name => `${name} — ${PERSONA_ROLES[name].title} (${PERSONA_ROLES[name].focus})`).join('; ')}.`);
+  }
+  if (has(q, /\b(where|which tools?|what tools?|from where|fetched|pulled|come from|data come)\b/) && has(q, /\b(data|information|evidence|from|fetched|pulled|tools?)\b/)) {
+    const counts = new Map<string, number>(); model.historicalEvidence.forEach(row => counts.set(row.source, (counts.get(row.source) ?? 0) + 1));
+    return answer(counts.size ? `In this view I pulled from ${[...counts].map(([source, count]) => `${source} (${count})`).join(', ')}. Each evidence note shows where it was fetched from, such as a Slack channel, a Jira board, a pull request or an email thread. All of it is synthetic; nothing is connected to a real tool.` : 'There is no evidence to show in this demo view.');
+  }
   const person = PERSONAS.find(name => new RegExp(`\\b${name.split(' ')[0].toLowerCase()}\\b`).test(q));
   if (person) {
     const theirs = rows.filter(row => row.item.owner === person);
     if (!theirs.length) return answer(ctx.actor === 'Jordan Taylor' ? `${person} has no active work items in this demo view.` : `I can only show your own work in this view, so I can't share details about ${person.split(' ')[0]}.`);
-    return answer(`${person} owns ${theirs.length} active item${theirs.length === 1 ? '' : 's'}: ${theirs.map(line).join('; ')}.`, theirs);
+    return answer(`${person} (${PERSONA_ROLES[person].title}) owns ${theirs.length} active item${theirs.length === 1 ? '' : 's'}: ${theirs.map(line).join('; ')}.`, theirs);
   }
 
   if (has(q, /\b(due|deadline|deadlines|overdue|when|late)\b/)) {
@@ -118,7 +126,7 @@ export function answerQuestion(question: string, ctx: AssistantContext): Assista
     const first = rows[0];
     if (!first) return answer('There is no evidence to show in this demo view.');
     const notes = evidenceFor(model, first.item.id);
-    return answer(`Everything I say is grounded in synthetic evidence documented by 09:00. For example, for ${first.item.id}: ${notes.length ? notes.map(note => `${note.fixtureId} (${note.source}) — ${note.summary}`).join(' | ') : 'no documented evidence at the snapshot'}. Open an item and choose Inspect evidence for the full list.`, [first], ['Tell me about ' + first.item.id, 'What changed after 09:00?']);
+    return answer(`Everything I say is grounded in synthetic evidence documented by 09:00. For example, for ${first.item.id}: ${notes.length ? notes.map(note => `${note.fixtureId} (${note.origin ?? note.source}) — ${note.summary}`).join(' | ') : 'no documented evidence at the snapshot'}. Open an item and choose Inspect evidence for the full list.`, [first], ['Tell me about ' + first.item.id, 'What changed after 09:00?']);
   }
 
   if (has(q, /\b(snooze|snoozed|done|assign|reassign|undo|mark)\b/)) {
